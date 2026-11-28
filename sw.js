@@ -1,5 +1,5 @@
 // CN Balance offline cache. build_site.py stamps VERSION on every build.
-const VERSION = 'cnbalance-20261020225413';
+const VERSION = 'cnbalance-20261128120000';
 const FILES = ['./', './index.html', './manifest.webmanifest', './cnbalance-icon.svg', './cnbalance-icon-192.png', './cnbalance-icon-512.png', './cnbalance-icon-180.png'];
 const WAIT_MS = 3500; // weak orchard signal: after this, use the saved copy if there is one
 self.addEventListener('install', e => {
