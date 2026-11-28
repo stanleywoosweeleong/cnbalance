@@ -665,62 +665,45 @@ Object.assign(T.ms,{buildT:'Cara membina longgokan: lapisan dan susunan',buildSt
  tr_flies:'Lalat atau ulat',tr_flies_x:'Tahi atau sisa makanan segar terdedah di permukaan. Tutup bahan baru dengan lapisan bahan perang atau kompos matang; kekalkan panas dan balikkan lapisan luar ke tengah.',
  tr_dry:'Terlalu kering, kelabu dan berdebu',tr_dry_x:'Siram sambil membalikkan sehingga ujian genggam memberi satu dua titis.',shareLogT:'Hantar catatan longgokan ini kepada rakan atau ahli agronomi',bkWhyT:'Sandaran (jika tukar telefon)',bkWhy:'Diari longgokan, bahan anda dan berat guni disimpan dalam telefon ini sahaja. Tukar telefon atau padam data pelayar akan menghapuskannya. Hantar sandaran kepada diri sendiri sekali-sekala.',bkSendWa:'Hantar sandaran kepada diri sendiri di WhatsApp',bkMsgHead:'Sandaran Imbangan C:N (di telefon baru, salin seluruh mesej ini dan tampal dalam aplikasi: Kongsi dan sandaran → Pulihkan):',restoreHow:'Dalam WhatsApp, tekan lama mesej sandaran, salin, tampal di bawah, kemudian tekan Pulihkan.',copyCode:'Salin sandaran',restoreT:'Telefon baru? Pulihkan dari sandaran'});
 
-/* ---------- additions from the "Kompos" textbook ---------- */
-const HOT_TURN=65; // the Kompos book: turn above 65 °C and hold about 60 °C
+/* ---------- pile advice and troubleshooting additions ---------- */
+const HOT_TURN=65; // Cornell: keep compost below about 65 °C; hotter kills the beneficial microbes
 Object.assign(T.zh,{
- advHot65:`超过 65 °C（{t} °C）：今天翻堆，让它降回 60 °C 左右。超过 65 °C 有益微生物开始死亡，堆也会变干（《Kompos》一书）。今天仍算高温天。`,
- advKeep:`很好：在 55–65 °C 之间（约 60 °C 最理想）。先不动它；大约 {n} 天后再翻堆。`,
- tr_hot:`超过 65 °C`,tr_hot_x:`翻堆散热、让空气进去，目标约 60 °C。超过 65 °C 有益微生物会死亡，堆也会变干（《Kompos》一书）；77 °C 是安全标准的上限。`,
- tr_flies:`家蝇或蛆`,tr_flies_x:`新鲜粪便或厨余露在表面。新料上面盖一层褐料或熟堆肥；保持高温，把外层翻进中心。不要放肉类。还有的话，喷 EM（农资店有卖）并多翻几次（《Kompos》一书）。`,
- tr_fruitfly:`果蝇`,tr_fruitfly_x:`不要让果渣放着烂：每天的果渣当天放进堆里并盖好（《Kompos》一书）。`,
- tr_leach:`堆底流出液体（渗滤液）`,tr_leach_x:`收集起来。兑水稀释后用来浇植物，或者倒回干的堆肥里（《Kompos》一书）。`,tr_spore_x:`淋湿后重新翻拌；如果还是不热，加一些富氮材料（《Kompos》一书）。翻堆时戴防尘口罩。`,
- tr_soupy:`厨余让堆太湿`,tr_soupy_x:`加干料。汤水、带汁的食物先沥干再放；熟的剩饭菜要和生的厨余拌在一起（《Kompos》一书）。`
+ advHot65:`超过 65 °C（{t} °C）：今天翻堆，让它降回 60 °C 左右。超过 65 °C 有益微生物开始死亡（康奈尔）。今天仍算高温天。`,
+ advKeep:`很好：在 55–65 °C 之间。先不动它；大约 {n} 天后再翻堆。`,
+ tr_hot:`超过 65 °C`,tr_hot_x:`翻堆散热、让空气进去，目标约 60 °C。超过 65 °C 有益微生物会死亡（康奈尔）；77 °C 是安全标准的上限。`,
+ tr_flies:`家蝇或蛆`,tr_flies_x:`新鲜粪便或厨余露在表面。新料上面盖一层褐料或熟堆肥；保持高温，把外层翻进中心。肉、奶制品和油腻的食物不要放（美国环保署）。`,
+ tr_fruitfly:`果蝇`,tr_fruitfly_x:`每次放进果渣、厨余后，马上用褐料完全盖住，不要露在外面（美国环保署；北卡州立大学）。`,
+ tr_leach:`堆底或桶底流出液体`,tr_leach_x:`这些液体含养分。收集起来兑水稀释后浇植物，或倒回干的材料里补水（康奈尔；Rynk 等 1992）。稳妥起见，不要浇在生吃的蔬菜上（洛杉矶县）。同时把堆调干一点：加干褐料。`,
+ tr_soupy:`厨余让堆太湿`,tr_soupy_x:`厨余先挤掉或沥掉水分再放（JICA），并拌入干的材料，例如木片、碎纸皮（康奈尔）。`
 });
 Object.assign(T.en,{
- advHot65:`Above 65 °C ({t} °C): turn it today to bring it back to about 60 °C. Above 65 °C the useful microbes start to die and the pile dries out (the Kompos book). Today still counts as a hot day.`,
- advKeep:`Good: it is within 55–65 °C (about 60 °C is ideal). Leave it; next turning in about {n} days.`,
- tr_hot:`Above 65 °C`,tr_hot_x:`Turn it to release heat and let air in; aim for about 60 °C. Above 65 °C useful microbes die and the pile dries out (the Kompos book); 77 °C is the safety standard's upper limit.`,
- tr_flies:`Houseflies or maggots`,tr_flies_x:`Fresh manure or food waste is exposed on the surface. Cover new material with a layer of browns or finished compost; keep the pile hot and turn the outer layer into the centre. Leave out meat waste. If they persist, spray EM (sold at farm supply shops) and turn more often (the Kompos book).`,
- tr_fruitfly:`Fruit flies`,tr_fruitfly_x:`Don't leave fruit waste out to rot: put each day's waste into the pile the same day and cover it (the Kompos book).`,
- tr_leach:`Liquid draining from the pile (leachate)`,tr_leach_x:`Collect it. Dilute it with water and use it to water plants, or pour it back onto dry compost (the Kompos book).`,tr_spore_x:`Wet it and turn it again; if it stays cool, add some nitrogen-rich material (the Kompos book). Wear a dust mask while turning.`,
- tr_soupy:`Too wet from food waste`,tr_soupy_x:`Add dry material. Drain soups and gravy before adding food; mix cooked leftovers with raw kitchen scraps (the Kompos book).`
+ advHot65:`Above 65 °C ({t} °C): turn it today to bring it back to about 60 °C. Above 65 °C the beneficial microbes start to die (Cornell). Today still counts as a hot day.`,
+ advKeep:`Good: it is within 55–65 °C. Leave it; next turning in about {n} days.`,
+ tr_hot:`Above 65 °C`,tr_hot_x:`Turn it to release heat and let air in; aim for about 60 °C. Above 65 °C the beneficial microbes die (Cornell); 77 °C is the safety standard's upper limit.`,
+ tr_flies:`Houseflies or maggots`,tr_flies_x:`Fresh manure or food waste is exposed on the surface. Cover new material with a layer of browns or finished compost; keep the pile hot and turn the outer layer into the centre. Leave out meat, dairy and greasy food (US EPA).`,
+ tr_fruitfly:`Fruit flies`,tr_fruitfly_x:`Each time you add fruit or kitchen waste, cover it completely with browns straight away so none is left showing (US EPA; NC State Extension).`,
+ tr_leach:`Liquid draining from the pile or bin`,tr_leach_x:`The liquid is rich in nutrients. Collect it, dilute it with water and use it on plants, or pour it back onto dry material to moisten it (Cornell; Rynk et al. 1992). To be safe, keep it off vegetables eaten raw (Los Angeles County). Then make the pile drier: add dry browns.`,
+ tr_soupy:`Too wet from food waste`,tr_soupy_x:`Squeeze or drain the water out of food waste before adding it (JICA), and mix in dry material such as wood chips or torn cardboard (Cornell).`
 });
 Object.assign(T.ms,{
- advHot65:`Melebihi 65 °C ({t} °C): balikkan hari ini supaya turun semula ke sekitar 60 °C. Melebihi 65 °C mikrob berguna mula mati dan longgokan menjadi kering (buku Kompos). Hari ini masih dikira hari panas.`,
- advKeep:`Bagus: dalam 55–65 °C (sekitar 60 °C paling baik). Biarkan; balikan seterusnya dalam ~{n} hari.`,
- tr_hot:`Melebihi 65 °C`,tr_hot_x:`Balikkan untuk lepaskan haba dan masukkan udara; sasarkan sekitar 60 °C. Melebihi 65 °C mikrob berguna mati dan longgokan menjadi kering (buku Kompos); 77 °C ialah had atas piawaian keselamatan.`,
- tr_flies:`Lalat rumah atau ulat`,tr_flies_x:`Tahi segar atau sisa makanan terdedah di permukaan. Tutup bahan baru dengan selapis bahan perang atau kompos matang; kekalkan panas dan balikkan lapisan luar ke tengah. Elakkan sisa daging. Jika masih ada, sembur EM (dijual di kedai bekalan pertanian) dan balikkan lebih kerap (buku Kompos).`,
- tr_fruitfly:`Lalat buah`,tr_fruitfly_x:`Jangan biarkan sisa buah membusuk: masukkan sisa setiap hari ke dalam longgokan pada hari yang sama dan tutup (buku Kompos).`,
- tr_leach:`Cecair mengalir dari longgokan (leachate)`,tr_leach_x:`Kumpulkan. Cairkan dengan air dan guna untuk menyiram pokok, atau tuang semula ke atas kompos yang kering (buku Kompos).`,tr_spore_x:`Basahkan dan balikkan semula; jika masih tidak panas, tambah bahan kaya nitrogen (buku Kompos). Pakai topeng habuk semasa membalik.`,
- tr_soupy:`Terlalu basah kerana sisa makanan`,tr_soupy_x:`Tambah bahan kering. Toskan sup dan kuah sebelum dimasukkan; campurkan sisa makanan bermasak dengan sisa dapur mentah (buku Kompos).`
+ advHot65:`Melebihi 65 °C ({t} °C): balikkan hari ini supaya turun semula ke sekitar 60 °C. Melebihi 65 °C mikrob berguna mula mati (Cornell). Hari ini masih dikira hari panas.`,
+ advKeep:`Bagus: dalam 55–65 °C. Biarkan; balikan seterusnya dalam ~{n} hari.`,
+ tr_hot:`Melebihi 65 °C`,tr_hot_x:`Balikkan untuk lepaskan haba dan masukkan udara; sasarkan sekitar 60 °C. Melebihi 65 °C mikrob berguna mati (Cornell); 77 °C ialah had atas piawaian keselamatan.`,
+ tr_flies:`Lalat rumah atau ulat`,tr_flies_x:`Tahi segar atau sisa makanan terdedah di permukaan. Tutup bahan baru dengan selapis bahan perang atau kompos matang; kekalkan panas dan balikkan lapisan luar ke tengah. Jangan masukkan daging, tenusu dan makanan berminyak (US EPA).`,
+ tr_fruitfly:`Lalat buah`,tr_fruitfly_x:`Setiap kali menambah sisa buah atau sisa dapur, terus tutup sepenuhnya dengan bahan perang supaya tiada yang terdedah (US EPA; NC State Extension).`,
+ tr_leach:`Cecair mengalir dari longgokan atau tong`,tr_leach_x:`Cecair ini kaya nutrien. Kumpulkan, cairkan dengan air dan guna untuk tanaman, atau tuang semula ke atas bahan kering untuk melembapkannya (Cornell; Rynk et al. 1992). Untuk selamat, jangan guna pada sayur yang dimakan mentah (Los Angeles County). Kemudian keringkan sedikit longgokan: tambah bahan perang kering.`,
+ tr_soupy:`Terlalu basah kerana sisa makanan`,tr_soupy_x:`Perah atau toskan air daripada sisa makanan sebelum dimasukkan (JICA), dan campurkan bahan kering seperti serpihan kayu atau cebisan kadbod (Cornell).`
 });
 (function(){
  const add={
-  zh:{pileSize:` 《Kompos》一书建议每边至少 1.5 米：堆够大才能把热保持够久，杀死病菌和杂草种子；小桶里最高只到约 45 °C。`,
-   size:` 《Kompos》一书的建议更大：每边至少 1.5 米。`,
-   probeTip:` 在堆的几个不同位置各量一次，记录最高的读数（《Kompos》一书）。没有温度计？把一根长约 1 米、直径约 2.5 厘米的木棍插到堆中心，等 15–20 分钟再拔出来：堆够热的话，木棍会冒白色水汽，末端是湿的。这只能粗略判断，不能代替温度计。`,
-   advMeasure:` 多量几个位置，记录最高的读数。`,
-   tr_cold_x:` 如果是在桶里堆：多加绿料（氮），少加褐料（碳）。`,
-   stg_hot:` 约 60 °C 最好；超过 65 °C 就翻堆降温。`,
-   durian:` 《Kompos》一书的本地表格把榴莲壳列为 8:1（富氮），和这里的实测值相反。如果您的榴莲壳堆有氨味而不是发不热，就把它当富氮材料，加褐料。`},
-  en:{pileSize:` The Kompos book advises at least 1.5 m each way: a pile that big holds its heat long enough to kill germs and weed seeds; a small bin peaks at only about 45 °C.`,
-   size:` The Kompos book asks for more: at least 1.5 m each way.`,
-   probeTip:` Read several different spots and log the highest reading (the Kompos book). No thermometer? Push a stick about 1 m long and 2.5 cm thick into the centre, wait 15–20 minutes and pull it out: from a hot pile it gives off white vapour and the tip is damp. This is only a rough check, not a replacement for a thermometer.`,
-   advMeasure:` Read several spots and log the highest.`,
-   tr_cold_x:` In a bin: add more greens (nitrogen) and fewer browns (carbon).`,
-   stg_hot:` About 60 °C is best; turn it if it passes 65 °C.`,
-   durian:` The Kompos book's local table lists durian husk at 8:1 (nitrogen-rich), the opposite of this measured value. If your husk pile smells of ammonia instead of staying cool, treat it as nitrogen-rich and add browns.`},
-  ms:{pileSize:` Buku Kompos menasihatkan sekurang-kurangnya 1.5 m setiap sisi: longgokan sebesar itu mengekalkan haba cukup lama untuk memusnahkan kuman dan biji rumpai; tong kecil hanya mencapai ~45 °C.`,
-   size:` Buku Kompos meminta lebih besar: sekurang-kurangnya 1.5 m setiap sisi.`,
-   probeTip:` Ambil bacaan di beberapa tempat dan catat bacaan tertinggi (buku Kompos). Tiada termometer? Cucuk sebatang kayu ~1 m panjang dan ~2.5 cm tebal ke tengah, tunggu 15–20 minit dan tarik keluar: dari longgokan yang panas, kayu mengeluarkan wap putih dan hujungnya lembap. Ini anggaran kasar sahaja, bukan pengganti termometer.`,
-   advMeasure:` Ukur beberapa tempat dan catat yang tertinggi.`,
-   tr_cold_x:` Dalam tong: tambah lebih bahan hijau (nitrogen) dan kurangkan bahan perang (karbon).`,
-   stg_hot:` Sekitar 60 °C paling baik; balikkan jika melebihi 65 °C.`,
-   durian:` Jadual tempatan buku Kompos menyenaraikan kulit durian pada 8:1 (kaya nitrogen), bertentangan dengan nilai diukur ini. Jika longgokan kulit durian anda berbau ammonia dan bukannya tidak panas, anggap ia kaya nitrogen dan tambah bahan perang.`}};
+  zh:{probeTip:` 再多量几个位置和深度，不要只量一处（康奈尔）。`,stg_hot:` 约 60 °C 最好；超过 65 °C 就翻堆降温。`,
+   durian:` 《Kompos》一书（MARDI）的本地表格把榴莲壳列为 8:1（富氮），和这里的实测值相反。如果您的榴莲壳堆有氨味而不是发不热，就把它当富氮材料，加褐料。`},
+  en:{probeTip:` Then check a few other spots and depths too, not just one place (Cornell).`,stg_hot:` About 60 °C is best; turn it if it passes 65 °C.`,
+   durian:` The local table in the Kompos book (MARDI) lists durian husk at 8:1 (nitrogen-rich), the opposite of this measured value. If your husk pile smells of ammonia instead of staying cool, treat it as nitrogen-rich and add browns.`},
+  ms:{probeTip:` Kemudian semak beberapa tempat dan kedalaman lain juga, bukan satu tempat sahaja (Cornell).`,stg_hot:` Sekitar 60 °C paling baik; balikkan jika melebihi 65 °C.`,
+   durian:` Jadual tempatan dalam buku Kompos (MARDI) menyenaraikan kulit durian pada 8:1 (kaya nitrogen), bertentangan dengan nilai diukur ini. Jika longgokan kulit durian anda berbau ammonia dan bukannya tidak panas, anggap ia kaya nitrogen dan tambah bahan perang.`}};
  const d=MATS.find(m=>m.id==='durian');
- ['zh','en','ms'].forEach(l=>{const a=add[l],o=T[l];
-  o.pileSize+=a.pileSize;o.siteSteps+=a.size;o.buildSteps+=a.size;o.probeTip+=a.probeTip;o.advMeasure+=a.advMeasure;o.tr_cold_x+=a.tr_cold_x;o.stg_hot+=a.stg_hot;
-  if(d&&d.note)d.note[l]+=a.durian});
+ ['zh','en','ms'].forEach(l=>{const a=add[l],o=T[l];o.probeTip+=a.probeTip;o.stg_hot+=a.stg_hot;if(d&&d.note)d.note[l]+=a.durian});
 })();
 
 /* Kill conditions in compost: Noble et al. 2009 (plants), Deportes et al. 1995 via Sunar et al. 2009 (Salmonella, E. coli) */
@@ -743,19 +726,16 @@ function pathTable(){const l=L(),i={zh:0,en:1,ms:2}[l];
 
 const BOOK_=()=>({
 zh:[
-['其他堆肥方法：木箱、条堆、桶、滚筒、高仓法、蚯蚓',`<p>“堆”页跟的是翻堆法。《Kompos》一书还介绍了这些方法：</p>
-<ul><li><b>静态堆：</b>最简单，但湿度难控制。可以用木板或铁丝网围成约 1 × 1 × 1 米的箱子。堆太大，中间会缺氧；掺入 2.5–5 厘米大小的材料来留气孔，并用三齿耙戳松。露天做要盖帆布或搭棚：晒到太阳会干，淋到雨会太湿。</li>
-<li><b>条堆（windrow）：</b>堆成 0.9–1.8 米高的长条，用拖拉机、铲斗机或翻堆机翻。翻堆让材料重新混合，也把闷在里面的热、湿气和气体放出来。</li>
-<li><b>被动通风：</b>在堆底下放打了孔的管子，让空气穿过堆。材料先拌匀再堆到管子上，堆要盖好才能进入高温期。</li>
-<li><b>强制通风：</b>做法一样，但堆温到 65 °C 时用鼓风机往管子里送风降温。</li>
-<li><b>桶：</b>桶身四周钻通气孔，桶底钻排水孔，外面包细网挡苍蝇。桶底先垫稻草、木屑或木片。盖好盖子，放在晒不到太阳的地方，每周检查一次湿度，用三齿耙翻松。</li>
-<li><b>滚筒（tumbler）：</b>用手或马达转动的桶；因为容易常翻，比普通桶快。</li>
-<li><b>高仓法（Takakura）：</b>以高仓弘二先生命名。篮子或箱子里垫纸皮，底部放一个谷壳做的垫子，并事先准备好菌种（compost seed）。</li>
-<li><b>大水桶加鼓风机：</b>桶里装打了孔的 4 寸 PVC 管，由鼓风机送风；桶底另开一个口排出多余的水。</li>
-<li><b>蚯蚓堆肥：</b>让蚯蚓把废料变成腐殖质。常用虎纹蚓（<i>Eisenia fetida</i>）和非洲夜行蚓（<i>Eudrilus eugeniae</i>）；马来西亚多用非洲夜行蚓，它在 25–30 °C 长得好。</li>
-<li><b>堆肥机：</b>马来西亚有卖，容量从 2–3 公斤到 500 公斤，大多用来处理厨余并加微生物；有的 1–2 天完成，有的要两个星期。多数机器出来的堆肥不能马上用：装袋放在有遮盖的地方，稳定两个星期到一个月。</li></ul>
-<p><b>密闭容器的限制：</b>整个过程温度都超不过 50 °C（小桶最高约 45 °C），有些病菌和种子杀不死。所以不要放牲畜粪便、有病的植物和结了籽的杂草。做好后只取出约三分之一，其余留在桶里当下一批的菌种。取出来的要再放到真正腐熟才用；还在活动的堆肥会伤根，甚至让植物死掉。</p>
-<p><b>怎么选：</b>看地点、手头有什么材料、会不会扰民（在城镇或附近，气味、灰尘、噪音都要考虑），而且不能污染地下水。自家或社区用，简单便宜的方法就够；商业生产才需要大机器、稳定而均匀的原料，以及专用菌种来保证品质一致。</p>`],
+['其他堆肥方法：条堆、通风堆、桶、高仓法、蚯蚓',`<p>“堆”页跟的是翻堆法。其他常见做法：</p>
+<ul><li><b>静态堆（不翻）：</b>把材料堆起来慢慢烂，几乎不管理。堆要小到空气能自己进去，一般高不超过 2 米、宽不超过 4 米。很慢，也比较容易发臭（粮农组织）。</li>
+<li><b>条堆（翻堆）：</b>粪便这类密实的材料堆约 90 厘米高，树叶这类蓬松的可到 360 厘米；宽 3–6 米。太大，中心会缺氧；太小，热散得快，杀不死病菌和杂草种子。富氮的料一开始可能要天天翻，之后减到每周一次（粮农组织）。</li>
+<li><b>被动通风条堆：</b>堆里埋打了孔、两头敞开的管子送气，不用翻。堆高 90–120 厘米，底下垫稻草或熟堆肥。因为之后不翻，材料要先彻底拌匀（粮农组织）。</li>
+<li><b>鼓风机通风堆：</b>堆高约 150–245 厘米，上面盖 15 厘米熟堆肥。鼓风机用定时器或温度感应器控制；用温度控制时，一般约 57 °C 就开机降温（粮农组织；Rynk 等 1992）。</li>
+<li><b>桶：</b>桶身四周每隔 10–15 厘米钻几排孔，桶底也钻几个孔通气排水；桶底先铺 5–8 厘米干木屑、稻草或木片吸水（德州农工大学）。缝隙不要超过 6 毫米，厨余上面盖 10–20 厘米褐料，防虫防鼠（美国环保署）。</li>
+<li><b>滚桶：</b>油桶身上钻几排孔，装到四分之三满，每隔几天放倒滚几圈。不要用装过有毒物质的桶（明尼苏达大学）。</li>
+<li><b>高仓法（Takakura）：</b>用透气的容器，例如篮子或纸箱，孔大就垫上纸皮或布。先用发酵食品加糖水培养菌种，再用米糠和谷壳 1:1 做发酵床，装到六成满。厨余切碎、挤掉水再放，每天拌一次，用透气的布盖好防虫。最后保持湿润再放两个星期（JICA）。</li>
+<li><b>蚯蚓堆肥：</b>非洲夜行蚓（<i>Eudrilus eugeniae</i>）是热带大型蚯蚓，够湿的话比赤子爱胜蚓（<i>Eisenia fetida</i>）耐热。蚯蚓堆必须保持在 35 °C 以下，所以温度不足以杀死病菌（粮农组织）。</li></ul>
+<p><b>小桶和小堆的限制：</b>小于约 0.9 米见方的堆常常热不起来，病菌和杂草种子可能留在堆肥里（康奈尔）。所以不要放肉、鱼、奶制品、油脂、宠物粪便、有病的植物和结了籽的杂草（美国环保署）。</p>`],
 ['杀死病菌和植物病害要多热、多久',`<p>已发表的试验：堆肥要多热、保持多久，才能消灭各种病原。这就是高温期重要的原因，也是为什么翻堆时要把每一部分都翻进中心。</p>${pathTable()}
 <p>来源：植物病害和害虫取自 Noble 等（2009）的综述；沙门氏菌和大肠杆菌取自 Déportes 等（1995），转引自 Sunar 等（2009）。多数是恒温下的小型试验，而且堆肥干的时候病原更耐热，所以堆要保持湿润，并留些余量。</p>
 <p><b>“堆”页采用的规则</b>除了病毒以外都能满足：翻堆法 55 °C 以上保持 15 天、至少翻 5 次；密闭或强制通风的系统 3 天（美国环保署 40 CFR 503；加拿大 CCME 堆肥指南）。</p>
@@ -763,43 +743,34 @@ zh:[
 <p><b>根结线虫：</b>50 °C 保持 7 天消灭了所有研究过的线虫和害虫（Noble 等 2009）；法国 ANSES 用直接加热测得 50 °C 30 分钟。以时间长的为准。</p>
 <p><b>例外：</b>烟草花叶病毒在 60 °C 下 35 天还活着，要 80 °C 保持 7 天才能消灭。染了病毒病的植物不要放进堆里。</p>`],
 ['堆肥品质：酸碱度、盐分（EC）、氮、重金属',`<p>“堆”页的检查不需要化验；下面这些需要仪器或送化验。马来西亚的有机肥标准 MS 1517:2012（转引自 Lim 等 2017）要求：氮至少 1.5%，碳氮比不超过 25，有机质至少 50%，含水不超过 30%。</p>
-<ul><li><b>酸碱度 pH 6.0–8.0：</b>熟堆肥应是中性或微碱性。堆肥初期因为产生有机酸会微酸，降温后转为微碱。</li>
-<li><b>含水 40–50%：</b>熟堆肥太干或太湿，有益微生物都会死。</li>
-<li><b>全氮 0.5–2.5%：</b>包括有机氮、铵态氮和硝态氮。植物吸收硝态氮比铵态氮容易。</li>
-<li><b>碳氮比 10–22：</b>腐熟后的范围，看原料而定。</li>
-<li><b>体积缩小 20–50%：</b>缩得很少，表示可能还没堆好。</li>
-<li><b>全碳：</b>主要是有机碳。土壤微生物继续利用它，最后变成腐殖质；腐殖质决定土壤的肥力、结构和保水力。</li></ul>
-<p><b>腐熟期发生什么：</b>部分碳缩合、聚合，形成腐殖酸和黄腐酸。它们能刺激植物生长，并抓住矿物质供植物再利用。</p>
+<ul><li><b>酸碱度（pH）：</b>熟堆肥多在 5.0–8.5 之间。植物料做的通常是 6–7.5，粪便做的通常是 7–8（克莱姆森大学；俄勒冈州立大学）。</li>
+<li><b>含水 40–50%：</b>低于 40% 会起尘，高于 60% 会结块、难撒（克莱姆森大学；俄勒冈州立大学）。装进塑料袋的要在 35% 以下，否则在袋里继续分解会发酸（Rynk 等 1992）。</li>
+<li><b>全氮 0.5–2.5%</b>（按干重，克莱姆森大学）。</li>
+<li><b>碳氮比 10–15：</b>堆得好的会稳定在这个范围；木质多的堆肥通常在 20 以上（俄勒冈州立大学；粮农组织）。</li>
+<li><b>缩小多少：</b>体积减少四分之一到一半以上；重量减少 40–80%，主要是水分（Rynk 等 1992）。</li></ul>
 <p><b>盐分（EC，电导率）：</b>量的是堆肥里的可溶性盐，包括钾、镁、钙、硝酸盐和铵；太高会伤植物，幼苗和刚移栽的最先受害。</p>
 <ul><li>堆肥本身用饱和浸提法量，通常是 1–10 mS/cm（缅因大学）；美国一份规范样本把 10 定为上限。</li>
 <li>要看的是和泥土或介质混合之后的数值：保持在 4 以下（缅因大学）。大多数观赏植物能耐约 2.5；种子、幼苗和怕盐的植物大约只有一半，约 1.25（美国堆肥协会；美国环保署）。</li>
 <li>所以盐分高的堆肥要少用、多掺泥土，不要用在幼苗上。</li>
 <li>量法不同，数字就不同：1:5（堆肥比水）的读数比饱和浸提法低 2–5 倍（俄勒冈州立大学）。要问化验所用的是哪一种。</li></ul>
 <p><b>重金属：</b>加拿大较严格一级（CCME A 类）的上限，按干重毫克/公斤：砷 13、镉 3、铜 400、铅 150、汞 0.8、锌 700。马来西亚 MS 1517:2012（转引自 Lim 等 2017）：砷 50、镉 5、铅 300、汞 2、铬 200、镍 150。</p>`],
-['卫生和安全',`<p>《Kompos》一书第 7 章的做法：</p>
-<ul class="chk"><li><b>手套：</b>处理废料和堆肥时一定要戴。选耐用、抓得稳、大小合适、不会让皮肤过敏的；有湿疹等皮肤过敏的人更要戴，以免加重。脱的时候不要让手套外面碰到皮肤，用过的丢进指定的桶。</li>
-<li><b>洗手七步：</b>① 抹肥皂，掌心对掌心搓；② 搓手背和手背一侧的指缝；③ 掌心相对搓指缝；④ 手指互扣，搓指缝和掌心；⑤ 握住拇指转着搓，两边都做；⑥ 指尖在另一只手的掌心里搓，左右交替；⑦ 搓两边手腕。</li>
-<li><b>防尘口罩：</b>有哮喘或其他呼吸道过敏的人要戴，最好不做翻堆的工作。</li>
-<li><b>鞋：</b>在堆肥区要穿合适的鞋。脚上有伤口，要确保伤口不接触到堆肥。</li>
-<li><b>受伤：</b>马上把伤口洗干净，涂消毒药水，以免感染。</li>
-<li><b>工具：</b>选合自己力气的工具，避免伤到腰、背和肩。生锈或坏掉的工具不要用。用完洗净晾干，定期检查保养。</li>
-<li><b>健康检查：</b>长期做堆肥的工人要定期检查身体；场地的气体排放由有资格的人检测。</li>
-<li><b>学校：</b>要向所有学生讲清楚卫生和安全，并事先了解哪些学生有哮喘、皮肤过敏等问题。</li></ul>`]
+['卫生和安全',`<ul class="chk"><li><b>手套和洗手：</b>处理堆肥时戴手套，做完后洗手（康奈尔）。</li>
+<li><b>伤口：</b>割伤、擦伤要马上清洗处理，用干净的敷料包好；原有的伤口也要盖住。很小的伤口也可能感染破伤风，所以破伤风疫苗要按时补打（康奈尔；澳洲维多利亚州卫生部门）。</li>
+<li><b>灰尘：</b>堆肥又干又多尘时，翻堆前先洒水，并戴防尘口罩。有一种霉菌（烟曲霉）的孢子，大量吸入会让敏感的人呼吸道感染（康奈尔）。</li>
+<li><b>鞋：</b>穿防滑、能保护脚的鞋或靴（康奈尔；澳洲维多利亚州卫生部门）。</li>
+<li><b>抵抗力弱的人：</b>免疫力低或有相关病症的人，处理堆肥要特别小心（康奈尔）。</li></ul>`]
 ],
 en:[
-['Other ways to compost: box, windrow, bin, tumbler, Takakura, worms',`<p>The Pile tab follows a turned pile. The Kompos book describes these other methods:</p>
-<ul><li><b>Static pile:</b> the simplest, but moisture is hard to control. A box of planks or wire mesh about 1 × 1 × 1 m suits it. A pile that is too big goes airless in the middle; mix in pieces of 2.5–5 cm to leave air gaps, and loosen it with a garden fork. In the open, cover it with canvas or put a roof over it: direct sun dries it out and rain soaks it.</li>
-<li><b>Windrow:</b> a long heap 0.9–1.8 m high, turned with a tractor, bucket loader or windrow turner. Turning remixes the material and lets out trapped heat, moisture and gases.</li>
-<li><b>Passive aeration:</b> perforated pipes laid under the pile let air move through it. Mix the material well before piling it on the pipes, and cover the pile so it reaches the hot stage.</li>
-<li><b>Forced aeration:</b> the same setup, but a blower pushes air through the pipes to cool the pile when it reaches 65 °C.</li>
-<li><b>Bin:</b> drill air holes around the bin and drainage holes in the bottom, and wrap it in fine netting to keep flies out. Start with a bed of straw, sawdust or wood chips. Keep the lid on, keep it out of direct sun, check the moisture once a week and loosen it with a garden fork.</li>
-<li><b>Tumbler:</b> a drum turned by hand or by motor; faster than a bin because it is easy to turn often.</li>
-<li><b>Takakura:</b> named after Mr Koji Takakura. A basket or box lined with cardboard, with a cushion of rice husk at the bottom and a starter ("compost seed") prepared beforehand.</li>
-<li><b>Tank with a blower:</b> a polytank fitted with perforated 4-inch PVC pipes fed by a blower, with an outlet near the bottom to drain excess liquid.</li>
-<li><b>Vermicompost:</b> worms turn the waste into humus. Tiger worm (<i>Eisenia fetida</i>) and African Night Crawler (<i>Eudrilus eugeniae</i>) are used; African Night Crawler is the more common in Malaysia and does well at 25–30 °C.</li>
-<li><b>Compost machines:</b> sold in Malaysia from 2–3 kg up to 500 kg, mostly for food waste and with added microbes; some finish in 1–2 days, others take up to two weeks. Most machine output is not ready to use: keep it in sacks under cover for two weeks to a month to stabilise.</li></ul>
-<p><b>The limit of closed containers:</b> they never pass 50 °C (a small bin peaks at about 45 °C), so some germs and seeds survive. Leave out livestock manure, diseased plants and weeds that have set seed. When a batch is done, take out only about a third and leave the rest as the starter for the next batch. Let what you take out rest until it is truly mature; compost that is still active can damage roots and kill plants.</p>
-<p><b>Choosing a method:</b> go by the site, the material you can get, and the nuisance it may cause (smell, dust and noise matter in or near a town), and make sure it cannot pollute groundwater. For home or community use, a simple, cheap method is enough; commercial production needs bigger machines, a steady supply of uniform material, and selected inoculants to keep quality consistent.</p>`],
+['Other ways to compost: windrows, aerated piles, bins, Takakura, worms',`<p>The Pile tab follows a turned pile. Other common methods:</p>
+<ul><li><b>Passive pile (not turned):</b> the material is stacked and left to rot with little management. Keep it small enough for air to move in by itself, generally under 2 m high and 4 m wide. It is slow and more likely to smell (FAO).</li>
+<li><b>Turned windrow:</b> about 90 cm high for dense material such as manure, up to 360 cm for light material such as leaves; 3–6 m wide. Too large and the centre goes airless; too small and it loses heat before it can kill germs and weed seeds. Nitrogen-rich mixes may need turning daily at first, easing to once a week (FAO).</li>
+<li><b>Passively aerated windrow:</b> perforated pipes with open ends are laid in the windrow to supply air, so it is not turned. Build it 90–120 cm high on a base of straw or finished compost. Because it is never turned, mix the material thoroughly first (FAO).</li>
+<li><b>Aerated pile with a blower:</b> about 150–245 cm high, capped with 15 cm of finished compost. The blower runs on a timer or a temperature sensor; on temperature control it usually switches on to cool the pile at about 57 °C (FAO; Rynk et al. 1992).</li>
+<li><b>Bin:</b> drill rows of holes 10–15 cm apart all round the sides and several in the base, for air and drainage; put 5–8 cm of dry sawdust, straw or wood chips in the bottom to soak up liquid (Texas A&amp;M). Leave no gap wider than 6 mm, and keep food scraps covered with 10–20 cm of browns, to keep pests out (US EPA).</li>
+<li><b>Barrel or tumbler:</b> drill rows of holes along a drum, fill it three-quarters full, and lay it down and roll it a few times every few days. Never use a drum that held toxic substances (University of Minnesota).</li>
+<li><b>Takakura:</b> a breathable container such as a basket or cardboard box, lined with cardboard or cloth if the holes are large. Grow a starter from fermented food in sugar water, make a fermenting bed of rice bran and rice husk 1:1, and fill the container 60% full with it. Chop the waste, squeeze the water out, mix once a day and keep it covered with breathable cloth against insects. Keep it moist for 2 more weeks to mature (JICA).</li>
+<li><b>Vermicompost:</b> the African night crawler (<i>Eudrilus eugeniae</i>) is a large tropical worm that tolerates more heat than <i>Eisenia fetida</i> if it is kept humid. Worm beds must stay below 35 °C, so they do not get hot enough to kill germs (FAO).</li></ul>
+<p><b>The limit of small bins and piles:</b> piles smaller than about 0.9 m each way often do not heat up, so germs and weed seeds can survive in the compost (Cornell). Leave out meat, fish, dairy, fats and oils, pet waste, diseased plants and weeds that have set seed (US EPA).</p>`],
 ['Heat and time needed to kill germs and plant diseases',`<p>Published tests of how hot compost must be, and for how long, to destroy each organism. This is why the hot stage matters, and why every part of the pile has to be turned into the centre.</p>${pathTable()}
 <p>Sources: plant diseases and pests from the review by Noble et al. (2009); <i>Salmonella</i> and <i>E. coli</i> from Déportes et al. (1995), as quoted by Sunar et al. (2009). Most are small tests at a steady temperature, and organisms resist heat better in dry compost, so keep the pile moist and allow a margin.</p>
 <p><b>The rule the Pile tab follows</b> meets all of these except the virus: 55 °C or more for 15 days with at least 5 turnings in a turned pile, or 3 days in a closed or forced-air system (US EPA 40 CFR 503; Canada's CCME compost guidelines).</p>
@@ -807,43 +778,34 @@ en:[
 <p><b>Root-knot nematode:</b> 50 °C for 7 days destroyed every nematode and insect pest studied (Noble et al. 2009); France's ANSES measured 50 °C for 30 minutes by direct heating. Go by the longer one.</p>
 <p><b>The exception:</b> tobacco mosaic virus survived 60 °C for 35 days and needed 80 °C for 7 days. Keep virus-infected plants out of the compost.</p>`],
 ['Compost quality: pH, salts (EC), nitrogen, heavy metals',`<p>The checks in the Pile tab need no lab; the ones below need a meter or a lab test. Malaysia's organic fertiliser standard MS 1517:2012, as quoted by Lim et al. (2017), asks for nitrogen of at least 1.5%, C:N of 25 or less, organic matter of at least 50% and moisture of 30% or less.</p>
-<ul><li><b>pH 6.0–8.0:</b> finished compost should be neutral or slightly alkaline. Early in composting it turns slightly acidic from organic acids, then slightly alkaline as it cools.</li>
-<li><b>Moisture 40–50%:</b> if finished compost is too dry or too wet, its useful microbes die.</li>
-<li><b>Total nitrogen 0.5–2.5%:</b> organic N plus ammonium plus nitrate. Plants take up nitrate more easily than ammonium.</li>
-<li><b>C:N 10–22:</b> the range when mature, depending on the starting material.</li>
-<li><b>Volume shrinks by 20–50%:</b> little shrinkage suggests it is still composting.</li>
-<li><b>Total carbon:</b> mostly organic carbon. Soil microbes keep feeding on it until it becomes humus, which sets the soil's fertility, structure and ability to hold water.</li></ul>
-<p><b>What happens during curing:</b> part of the carbon condenses and polymerises into humic and fulvic acids. These stimulate plant growth and hold minerals so plants can use them again.</p>
+<ul><li><b>pH:</b> most finished composts fall between 5.0 and 8.5. Plant-based composts are usually 6 to 7.5 and manure-based ones 7 to 8 (Clemson University; Oregon State University).</li>
+<li><b>Moisture 40–50%:</b> below 40% it is dusty; above 60% it is clumpy and hard to spread (Clemson University; Oregon State University). Compost packed in plastic bags should be 35% or less, or it keeps decomposing in the bag and turns sour (Rynk et al. 1992).</li>
+<li><b>Total nitrogen 0.5–2.5%</b> on a dry basis (Clemson University).</li>
+<li><b>C:N 10–15:</b> well-composted material settles in this range; woody composts are typically above 20 (Oregon State University; FAO).</li>
+<li><b>How much it shrinks:</b> volume falls by a quarter to more than a half; weight falls by 40–80%, mostly water (Rynk et al. 1992).</li></ul>
 <p><b>Salts (EC, electrical conductivity):</b> a measure of the dissolved salts in compost, including potassium, magnesium, calcium, nitrate and ammonium; too much harms plants, seedlings and transplants first.</p>
 <ul><li>Compost itself typically reads 1–10 mS/cm by the saturated paste method (University of Maine); a US model specification sets 10 as the maximum.</li>
 <li>What matters is the reading after blending with soil or potting media: keep it below 4 (University of Maine). Most ornamental plants tolerate about 2.5; seeds, young seedlings and salt-sensitive plants about half that, roughly 1.25 (US Composting Council; US EPA).</li>
 <li>So with salty compost, use less, blend it with more soil, and keep it away from seedlings.</li>
 <li>The method changes the number: a 1:5 compost-to-water reading is 2–5 times lower than a saturated paste reading (Oregon State University). Ask the lab which one it used.</li></ul>
 <p><b>Heavy metals:</b> Canada's limits for its stricter grade (CCME Category A), in mg/kg dry weight: arsenic 13, cadmium 3, copper 400, lead 150, mercury 0.8, zinc 700. Malaysia's MS 1517:2012, as quoted by Lim et al. (2017): arsenic 50, cadmium 5, lead 300, mercury 2, chromium 200, nickel 150.</p>`],
-['Hygiene and safety',`<p>From chapter 7 of the Kompos book:</p>
-<ul class="chk"><li><b>Gloves:</b> always wear them when handling waste and compost. Choose gloves that are tough, grip well, fit, and do not irritate your skin; people with eczema or other skin allergies need them most. Take them off without letting the outside touch your skin, and throw used gloves in the bin set aside for them.</li>
-<li><b>Wash hands in seven steps:</b> ① soap, then rub palm to palm; ② rub the backs of the hands and between the fingers from the back; ③ rub between the fingers, palms together; ④ lock the fingers and rub the gaps and palms; ⑤ rub each thumb by turning it inside the other fist; ⑥ rub the fingertips in the opposite palm, both hands; ⑦ rub both wrists.</li>
-<li><b>Dust mask:</b> for anyone with asthma or other breathing allergies; better still, they should not do the turning.</li>
-<li><b>Footwear:</b> wear proper shoes in the composting area. If you have a wound on your foot, make sure it cannot touch the compost.</li>
-<li><b>Injuries:</b> wash the wound clean and put antiseptic on it straight away to prevent infection.</li>
-<li><b>Tools:</b> choose tools that match your strength, to avoid straining your back, waist and shoulders. Do not use rusty or damaged tools. Clean and dry them after use, and check and maintain them regularly.</li>
-<li><b>Health checks:</b> people who work with compost regularly should have periodic health checks; gas emissions at the site should be tested by qualified people.</li>
-<li><b>Schools:</b> explain hygiene and safety to every pupil, and find out beforehand which pupils have asthma, skin allergies or similar conditions.</li></ul>`]
+['Hygiene and safety',`<ul class="chk"><li><b>Gloves and hand washing:</b> wear gloves when handling compost and wash your hands afterwards (Cornell).</li>
+<li><b>Cuts and wounds:</b> clean and treat cuts and scrapes straight away and keep them covered with a clean dressing; keep existing wounds covered too. Even small cuts carry a risk of tetanus, so keep your tetanus vaccination up to date (Cornell; Better Health Channel, Victoria).</li>
+<li><b>Dust:</b> when compost is dry and dusty, wet it before turning and wear a dust mask. Spores of one mould, <i>Aspergillus fumigatus</i>, can infect the airways of sensitive people who breathe in a lot (Cornell).</li>
+<li><b>Footwear:</b> wear non-slip, protective shoes or boots (Cornell; Better Health Channel, Victoria).</li>
+<li><b>People with weak immunity:</b> anyone with a weakened immune system or a condition that makes infection more likely should take extra care when handling compost (Cornell).</li></ul>`]
 ],
 ms:[
-['Kaedah lain: kotak, windrow, tong, tumbler, Takakura, cacing',`<p>Tab Longgokan mengikut kaedah longgokan yang dibalik. Buku Kompos menerangkan kaedah lain ini:</p>
-<ul><li><b>Timbunan statik:</b> paling mudah, tetapi lembapan sukar dikawal. Kotak papan atau <i>wire mesh</i> kira-kira 1 × 1 × 1 m sesuai. Timbunan terlalu besar akan kekurangan udara di tengah; campurkan bahan bersaiz 2.5–5 cm untuk ruang udara dan longgarkan dengan penyodok mata tiga. Di kawasan terbuka, tutup dengan kanvas atau beri bumbung: matahari mengeringkannya dan hujan membasahkannya.</li>
-<li><b><i>Windrow</i>:</b> timbunan memanjang setinggi 0.9–1.8 m, dibalik dengan traktor, <i>bucket loader</i> atau <i>windrow turner</i>. Membalik mencampur semula bahan dan melepaskan haba, lembapan serta gas yang terperangkap.</li>
-<li><b>Pengudaraan pasif:</b> paip berlubang diletakkan di bawah timbunan supaya udara mengalir melaluinya. Gaul bahan dahulu sebelum diletakkan di atas paip, dan tutup timbunan supaya mencapai fasa panas.</li>
-<li><b>Pengudaraan mekanikal:</b> susunan sama, tetapi <i>blower</i> menolak udara melalui paip untuk menyejukkan timbunan apabila suhu mencapai 65 °C.</li>
-<li><b>Tong:</b> tebuk lubang udara di sekeliling tong dan lubang saliran di bawah, kemudian balut dengan jaring halus untuk menghalang lalat. Letak jerami, habuk kayu atau serpihan kayu di dasar. Tutup tong, letak di tempat terlindung daripada matahari, periksa lembapan seminggu sekali dan longgarkan dengan penyodok mata tiga.</li>
-<li><b><i>Tumbler</i>:</b> tong yang diputar dengan tangan atau motor; lebih cepat daripada tong biasa kerana mudah diputar selalu.</li>
-<li><b>Takakura:</b> sempena nama En. Koji Takakura. Bakul atau kotak beralas kadbod, dengan bantal sekam padi di dasar dan inokulan (<i>compost seed</i>) yang disediakan terlebih dahulu.</li>
-<li><b><i>Polytank</i> dengan <i>blower</i>:</b> tangki yang dipasang paip PVC 4 inci berlubang dan disalur udara oleh <i>blower</i>, dengan satu lubang berhampiran dasar untuk mengeluarkan air berlebihan.</li>
-<li><b>Vermikompos:</b> cacing menukar sisa kepada humus. Cacing harimau (<i>Eisenia fetida</i>) dan African Night Crawler (<i>Eudrilus eugeniae</i>) digunakan; African Night Crawler lebih banyak digunakan di Malaysia dan hidup baik pada 25–30 °C.</li>
-<li><b>Mesin kompos:</b> dijual di Malaysia dari 2–3 kg hingga 500 kg, kebanyakannya untuk sisa makanan dengan tambahan mikrob; ada yang siap dalam 1–2 hari, ada yang mengambil sehingga dua minggu. Kebanyakan hasil mesin belum boleh diguna terus: simpan dalam guni di tempat terlindung selama dua minggu hingga sebulan supaya stabil.</li></ul>
-<p><b>Had bekas tertutup:</b> suhunya tidak pernah melebihi 50 °C (tong kecil hanya ~45 °C), jadi sesetengah kuman dan biji benih tidak musnah. Elakkan tinja ternakan, tanaman berpenyakit dan rumpai yang sudah berbiji. Apabila siap, keluarkan kira-kira satu pertiga sahaja dan tinggalkan selebihnya sebagai inokulan untuk kelompok baru. Biarkan kompos yang dikeluarkan sehingga benar-benar matang; kompos yang masih aktif boleh merosakkan akar dan mematikan tanaman.</p>
-<p><b>Memilih kaedah:</b> ikut lokasi, bahan yang mudah didapati dan gangguan yang mungkin timbul (bau, habuk dan bunyi penting di dalam atau berhampiran bandar), dan pastikan air bawah tanah tidak tercemar. Untuk kegunaan sendiri atau komuniti, kaedah mudah dan murah sudah memadai; pengeluaran komersial memerlukan mesin lebih besar, bekalan bahan yang berterusan dan seragam, serta inokulan terpilih supaya kualiti kekal.</p>`],
+['Kaedah lain: windrow, timbunan berudara, tong, Takakura, cacing',`<p>Tab Longgokan mengikut kaedah longgokan yang dibalik. Kaedah biasa yang lain:</p>
+<ul><li><b>Timbunan pasif (tidak dibalik):</b> bahan ditimbun dan dibiarkan reput dengan sedikit pengurusan. Pastikan cukup kecil supaya udara masuk sendiri, biasanya kurang 2 m tinggi dan 4 m lebar. Perlahan dan lebih mudah berbau (FAO).</li>
+<li><b><i>Windrow</i> yang dibalik:</b> kira-kira 90 cm tinggi untuk bahan padat seperti tinja, sehingga 360 cm untuk bahan ringan seperti daun; 3–6 m lebar. Terlalu besar, bahagian tengah kekurangan udara; terlalu kecil, haba cepat hilang sebelum kuman dan biji rumpai musnah. Campuran kaya nitrogen mungkin perlu dibalik setiap hari pada mulanya, kemudian seminggu sekali (FAO).</li>
+<li><b><i>Windrow</i> berudara pasif:</b> paip berlubang dengan hujung terbuka diletakkan di dalam timbunan untuk membekalkan udara, jadi tidak perlu dibalik. Bina 90–120 cm tinggi di atas alas jerami atau kompos matang. Kerana tidak dibalik, gaul bahan sehingga sebati dahulu (FAO).</li>
+<li><b>Timbunan berudara dengan <i>blower</i>:</b> kira-kira 150–245 cm tinggi, ditutup dengan 15 cm kompos matang. <i>Blower</i> dikawal oleh pemasa atau penderia suhu; dengan kawalan suhu, ia biasanya hidup untuk menyejukkan timbunan pada kira-kira 57 °C (FAO; Rynk et al. 1992).</li>
+<li><b>Tong:</b> tebuk beberapa baris lubang 10–15 cm jaraknya di sekeliling tong dan beberapa lubang di dasar, untuk udara dan saliran; letak 5–8 cm habuk kayu kering, jerami atau serpihan kayu di dasar untuk menyerap cecair (Texas A&amp;M). Jangan biarkan celah lebih 6 mm, dan tutup sisa makanan dengan 10–20 cm bahan perang, untuk menghalang perosak (US EPA).</li>
+<li><b>Tong golek (<i>tumbler</i>):</b> tebuk beberapa baris lubang pada tong dram, isi tiga perempat penuh, dan setiap beberapa hari baringkan serta golekkan beberapa kali. Jangan guna tong yang pernah mengandungi bahan toksik (University of Minnesota).</li>
+<li><b>Takakura:</b> bekas yang boleh bernafas seperti bakul atau kotak kadbod, dialas kadbod atau kain jika lubangnya besar. Biakkan inokulan daripada makanan tapai dalam air gula, sediakan media penapaian daripada dedak padi dan sekam padi 1:1, dan isi bekas 60% penuh. Cincang sisa, perah airnya, gaul sekali sehari dan tutup dengan kain yang boleh bernafas untuk menghalang serangga. Kekalkan lembap selama 2 minggu lagi untuk matang (JICA).</li>
+<li><b>Vermikompos:</b> African night crawler (<i>Eudrilus eugeniae</i>) ialah cacing tropika besar yang lebih tahan panas daripada <i>Eisenia fetida</i> jika cukup lembap. Batas cacing mesti kekal di bawah 35 °C, jadi tidak cukup panas untuk memusnahkan kuman (FAO).</li></ul>
+<p><b>Had tong dan timbunan kecil:</b> timbunan lebih kecil daripada ~0.9 m setiap sisi sering tidak panas, jadi kuman dan biji rumpai boleh kekal dalam kompos (Cornell). Jangan masukkan daging, ikan, tenusu, lemak dan minyak, najis haiwan peliharaan, tanaman berpenyakit dan rumpai yang sudah berbiji (US EPA).</p>`],
 ['Suhu dan tempoh untuk memusnahkan kuman dan penyakit tumbuhan',`<p>Ujian yang diterbitkan: berapa panas kompos dan berapa lama untuk memusnahkan setiap organisma. Inilah sebabnya fasa panas penting, dan sebabnya setiap bahagian longgokan mesti dibalikkan ke tengah.</p>${pathTable()}
 <p>Sumber: penyakit dan perosak tumbuhan daripada ulasan Noble et al. (2009); <i>Salmonella</i> dan <i>E. coli</i> daripada Déportes et al. (1995), dipetik oleh Sunar et al. (2009). Kebanyakannya ujian kecil pada suhu tetap, dan organisma lebih tahan panas dalam kompos kering, jadi pastikan longgokan lembap dan beri sedikit lebihan.</p>
 <p><b>Peraturan yang diikut tab Longgokan</b> memenuhi semua ini kecuali virus: 55 °C atau lebih selama 15 hari dengan sekurang-kurangnya 5 balikan untuk longgokan yang dibalik, atau 3 hari untuk sistem tertutup atau berudara paksa (US EPA 40 CFR 503; garis panduan kompos CCME Kanada).</p>
@@ -851,28 +813,22 @@ ms:[
 <p><b>Nematod puru akar:</b> 50 °C selama 7 hari memusnahkan semua nematod dan serangga perosak yang dikaji (Noble et al. 2009); ANSES Perancis mengukur 50 °C selama 30 minit dengan pemanasan terus. Ikut yang lebih lama.</p>
 <p><b>Pengecualian:</b> virus mozek tembakau masih hidup pada 60 °C selama 35 hari dan memerlukan 80 °C selama 7 hari. Jangan masukkan tanaman berpenyakit virus ke dalam kompos.</p>`],
 ['Kualiti kompos: pH, garam (EC), nitrogen, logam berat',`<p>Semakan di tab Longgokan tidak perlu makmal; yang di bawah perlu meter atau ujian makmal. Piawaian baja organik Malaysia MS 1517:2012, seperti dipetik oleh Lim et al. (2017), menetapkan nitrogen sekurang-kurangnya 1.5%, C:N tidak melebihi 25, bahan organik sekurang-kurangnya 50% dan lembapan tidak melebihi 30%.</p>
-<ul><li><b>pH 6.0–8.0:</b> kompos matang sepatutnya neutral atau sedikit beralkali. Pada awal pengomposan ia sedikit berasid kerana asid organik, kemudian sedikit beralkali apabila menyejuk.</li>
-<li><b>Lembapan 40–50%:</b> jika kompos matang terlalu kering atau basah, mikrob bermanfaatnya mati.</li>
-<li><b>Jumlah nitrogen 0.5–2.5%:</b> N organik, ammonium dan nitrat. Tumbuhan menyerap nitrat lebih mudah daripada ammonium.</li>
-<li><b>C:N 10–22:</b> julat apabila matang, bergantung pada bahan asal.</li>
-<li><b>Isi padu susut 20–50%:</b> susut yang sedikit menunjukkan pengomposan mungkin masih berlaku.</li>
-<li><b>Jumlah karbon:</b> kebanyakannya karbon organik. Mikrob tanah terus menggunakannya sehingga menjadi humus, yang menentukan kesuburan, struktur dan keupayaan tanah menampung air.</li></ul>
-<p><b>Semasa pematangan:</b> sebahagian karbon terkondensasi dan berpolimer menjadi asid humik dan fulvik. Kedua-duanya merangsang pertumbuhan dan mengikat mineral untuk diguna semula oleh tumbuhan.</p>
+<ul><li><b>pH:</b> kebanyakan kompos matang antara 5.0 dan 8.5. Kompos daripada bahan tumbuhan biasanya 6 hingga 7.5 dan daripada tinja 7 hingga 8 (Clemson University; Oregon State University).</li>
+<li><b>Lembapan 40–50%:</b> di bawah 40% ia berdebu; melebihi 60% ia berketul dan sukar ditabur (Clemson University; Oregon State University). Kompos dalam beg plastik perlu 35% atau kurang, jika tidak ia terus mereput dalam beg dan menjadi masam (Rynk et al. 1992).</li>
+<li><b>Jumlah nitrogen 0.5–2.5%</b> atas dasar kering (Clemson University).</li>
+<li><b>C:N 10–15:</b> bahan yang dikompos dengan baik stabil dalam julat ini; kompos berkayu biasanya melebihi 20 (Oregon State University; FAO).</li>
+<li><b>Berapa banyak susut:</b> isi padu berkurang suku hingga lebih separuh; berat berkurang 40–80%, kebanyakannya air (Rynk et al. 1992).</li></ul>
 <p><b>Garam (EC, kekonduksian elektrik):</b> ukuran garam terlarut dalam kompos, termasuk kalium, magnesium, kalsium, nitrat dan ammonium; terlalu tinggi merosakkan tumbuhan, anak benih dan pokok baru dipindah dahulu.</p>
 <ul><li>Kompos itu sendiri biasanya 1–10 mS/cm dengan kaedah pes tepu (University of Maine); satu spesifikasi contoh di AS menetapkan 10 sebagai had maksimum.</li>
 <li>Yang penting ialah bacaan selepas dicampur dengan tanah atau medium: kekalkan di bawah 4 (University of Maine). Kebanyakan tanaman hiasan tahan sekitar 2.5; biji benih, anak benih dan tanaman yang sensitif kepada garam kira-kira separuh daripadanya, ~1.25 (US Composting Council; US EPA).</li>
 <li>Jadi untuk kompos bergaram tinggi, guna kurang, campur dengan lebih banyak tanah dan jauhkan daripada anak benih.</li>
 <li>Kaedah mengubah angka: bacaan 1:5 (kompos kepada air) adalah 2–5 kali lebih rendah daripada bacaan pes tepu (Oregon State University). Tanya makmal kaedah yang digunakan.</li></ul>
 <p><b>Logam berat:</b> had Kanada untuk gred yang lebih ketat (CCME Kategori A), dalam mg/kg berat kering: arsenik 13, kadmium 3, kuprum 400, plumbum 150, merkuri 0.8, zink 700. MS 1517:2012 Malaysia, seperti dipetik oleh Lim et al. (2017): arsenik 50, kadmium 5, plumbum 300, merkuri 2, kromium 200, nikel 150.</p>`],
-['Kebersihan dan keselamatan',`<p>Daripada Bab 7 buku Kompos:</p>
-<ul class="chk"><li><b>Sarung tangan:</b> sentiasa pakai semasa mengurus sisa dan kompos. Pilih yang tahan, mudah menggenggam, bersaiz sesuai dan tidak menyebabkan alahan kulit; mereka yang ada ekzema atau alahan kulit paling memerlukannya. Tanggalkan tanpa bahagian luar menyentuh kulit, dan buang sarung tangan terpakai di tong yang dikhaskan.</li>
-<li><b>Tujuh langkah mencuci tangan:</b> ① sabun, gosok tapak tangan dengan tapak tangan; ② gosok belakang tangan dan celah jari dari belakang; ③ gosok celah jari, tapak tangan bertemu; ④ kunci jari dan gosok celah jari serta tapak tangan; ⑤ gosok setiap ibu jari dengan memutarnya dalam genggaman; ⑥ gosok hujung jari dalam tapak tangan sebelah, silih berganti; ⑦ gosok kedua-dua pergelangan tangan.</li>
-<li><b>Topeng habuk:</b> untuk sesiapa yang ada asma atau alahan pernafasan lain; sebaik-baiknya mereka tidak membuat kerja membalik.</li>
-<li><b>Kasut:</b> pakai kasut yang sesuai di kawasan pengomposan. Jika ada luka di kaki, pastikan luka tidak terdedah kepada kompos.</li>
-<li><b>Kecederaan:</b> basuh luka dengan bersih dan sapu antiseptik secepat mungkin untuk mengelakkan jangkitan.</li>
-<li><b>Peralatan:</b> pilih alat yang sesuai dengan kekuatan anda untuk mengelakkan ketegangan belakang, pinggang dan bahu. Jangan guna alat berkarat atau rosak. Bersihkan dan keringkan selepas guna, serta periksa dan selenggara dari masa ke masa.</li>
-<li><b>Pemeriksaan kesihatan:</b> pekerja pengomposan perlu menjalani pemeriksaan kesihatan berkala; pelepasan gas di tapak perlu diuji oleh pihak bertauliah.</li>
-<li><b>Sekolah:</b> terangkan kebersihan dan keselamatan kepada semua murid, dan kenal pasti lebih awal murid yang ada lelah, alahan kulit atau seumpamanya.</li></ul>`]
+['Kebersihan dan keselamatan',`<ul class="chk"><li><b>Sarung tangan dan cuci tangan:</b> pakai sarung tangan semasa mengendalikan kompos dan basuh tangan selepas itu (Cornell).</li>
+<li><b>Luka:</b> bersihkan dan rawat luka dan calar dengan segera dan tutup dengan balutan bersih; luka sedia ada juga perlu ditutup. Luka kecil pun ada risiko tetanus, jadi pastikan suntikan tetanus anda terkini (Cornell; Better Health Channel, Victoria).</li>
+<li><b>Habuk:</b> apabila kompos kering dan berdebu, basahkan sebelum membalik dan pakai topeng habuk. Spora sejenis kulat, <i>Aspergillus fumigatus</i>, boleh menjangkiti saluran pernafasan orang yang sensitif jika banyak terhidu (Cornell).</li>
+<li><b>Kasut:</b> pakai kasut atau but yang tidak licin dan melindungi kaki (Cornell; Better Health Channel, Victoria).</li>
+<li><b>Daya tahan lemah:</b> sesiapa yang sistem imunnya lemah atau ada penyakit yang memudahkan jangkitan perlu lebih berhati-hati semasa mengendalikan kompos (Cornell).</li></ul>`]
 ]});
 
 /* ---------- units (sack / bucket / barrow) ---------- */
@@ -1116,7 +1072,7 @@ function coef(m,ov){const n=ov&&ov.n!=null?ov.n:m.n,cn=ov&&ov.cn!=null?ov.cn:m.c
 function totals(rows){let W=0,C=0,N=0,Sw=0;rows.forEach(r=>{const m=mat(r.id);if(!m)return;const k=+r.kg||0;const q=coef(m,r.ov);W+=k;C+=k*q.c;N+=k*q.n;Sw+=k*q.s});
   return {W,C,N,Sw,cn:N>0?C/N:NaN,mo:W>0?Sw/W*100:NaN}}
 function cnBand(v){if(v<20)return ['bad','cn1'];if(v<25)return ['warn','cn2'];if(v<=35)return ['good','cn3'];if(v<=45)return ['warn','cn4'];return ['bad','cn5']}
-function mBand(v){if(v<40)return ['bad','m1'];if(v<45)return ['warn','m2'];if(v<=60)return ['good','m3'];if(v<=65)return ['warn','m4'];return ['bad','m5']}
+function mBand(v){if(v<40)return ['bad','m1'];if(v<50)return ['warn','m2'];if(v<=60)return ['good','m3'];if(v<=65)return ['warn','m4'];return ['bad','m5']}
 
 function solveFix(rows){
   const tot=totals(rows);if(!(tot.W>0)||!(tot.N>0))return null;
@@ -1440,7 +1396,7 @@ zh:[
 <p><b>放线菌：</b>会跟着泥土、粪、稻草和旧堆肥自己来。给它们纤维、空气和水分，翻堆时把外层的灰白层翻进中间。</p>
 <p><b>什么时候加：</b>对付根病的菌（例如木霉菌 Trichoderma）要等高温期过后、堆子降到接近气温（腐熟期）才加，翻堆时混匀，再让它腐熟至少 3 星期。研究发现 40–50 °C 堆肥里的耐热真菌会干扰木霉菌，堆肥在 25 °C 放 3 星期后才有效（Chung 与 Hoitink 1990）。帮忙加快纤维堆的产品，按产品说明在起堆、浇水时混入。</p>
 <p><b>安全：</b>干堆表面灰白色的粉多是孢子。有些放线菌孢子吸入多了会引起过敏性肺病（农夫肺）（Lacey 1997）。翻堆或筛干堆肥时先洒湿表面，戴防尘口罩（N95 类）（美国 NIOSH 个案）。</p>`],
- ['含水量 45–60%',`<p>含水量按<b>湿重</b>算。大部分材料以 45–60% 为好（《Kompos》一书；不少指南写 50–60%）。手捏测试：用力捏一把，滴一两滴水就对了；捏不出水又松散 = 太干；水一直流 = 太湿、会缺氧发臭。</p><p><b>湿的褐料陷阱：</b>榴莲壳碳氮比约 50（褐料），但含水约 85%。直接堆会太湿。先切碎晒干，或配谷壳、木屑这类干的褐料。泰国研究把榴莲壳和柑橘皮 1:1 堆，起始含水 78–85%，堆不热（只到约 41 °C）。</p>`],
+ ['含水量 50–60%',`<p>含水量按<b>湿重</b>算。大部分材料以 50–60% 为好。手捏测试：用力捏一把，滴一两滴水就对了；捏不出水又松散 = 太干；水一直流 = 太湿、会缺氧发臭。</p><p><b>湿的褐料陷阱：</b>榴莲壳碳氮比约 50（褐料），但含水约 85%。直接堆会太湿。先切碎晒干，或配谷壳、木屑这类干的褐料。泰国研究把榴莲壳和柑橘皮 1:1 堆，起始含水 78–85%，堆不热（只到约 41 °C）。</p>`],
  ['不是所有碳都一样快',`<p>木屑、空果串、榴莲壳含很多木质素，碳很“硬”，微生物吃得慢。所以这类材料起堆碳氮比可以偏高一点（康奈尔）。<b>切碎、压碎</b>能加快分解——马来西亚大多数油棕厂都先把空果串切碎。</p>`],
  ['覆盖物与果园',`<p>新鲜的高碳覆盖物（空果串、木屑、稻草）铺在树下，会在接触土壤的地方借氮。翻进土里借得更多，铺在表面借得少、慢。土壤有机质本身约 10:1。</p><p>做法：铺表面不翻土；树头周围留空位；照常施肥；小树发黄才补氮。或者先堆成熟再铺。在“覆盖”页可以算每棵树最多会被借多少氮。</p>`],
 ['豆科覆盖作物（Pueraria、Centrosema、Calopogonium）',`<p>油棕、橡胶园常种的豆科覆盖作物会从空气中固氮。它们的叶子含氮约 2–4%（Pueraria 在雪兰莪 2.35%、沙登 3.01%；Centrosema 2.4–2.7%；Calopogonium 2.6–3.8%），碳氮比低，烂的时候会<b>放氮</b>。</p>
@@ -1488,7 +1444,7 @@ en:[
 <p><b>Actinomycetes:</b> they arrive by themselves with soil, manure, straw and old compost. Give them fibre, air and moisture, and turn the grey outer layer into the centre.</p>
 <p><b>When to add:</b> microbes against root disease, such as <i>Trichoderma</i>, go in after the hot stage, once the pile has cooled to near air temperature (curing); mix them in while turning, then let it cure at least 3 weeks. In a study, heat-loving fungi in 40–50 °C compost interfered with <i>Trichoderma</i>; it worked after the compost had sat 3 weeks at 25 °C (Chung & Hoitink 1990). Products meant to speed up a fibrous pile go in while building and wetting the pile, as the label says.</p>
 <p><b>Safety:</b> the grey-white dust on a dry pile is mostly spores. Some actinomycete spores cause an allergic lung disease (farmer's lung) when breathed in large amounts (Lacey 1997). Wet the surface first and wear a dust mask (N95 type) when turning or sieving dry compost (NIOSH case report).</p>`],
- ['Moisture 45–60%',`<p>Moisture is on a <b>wet-weight</b> basis. Most mixes do best at 45–60% (the Kompos book; many guides say 50–60%). Squeeze test: squeeze a handful hard. One or two drops is right; no water and it crumbles = too dry; water runs out = too wet, it goes airless and smells.</p><p><b>The wet-brown trap:</b> durian husk is a brown by C:N (about 50) but holds about 85% water. Piled fresh it is far too wet. Chop and sun-dry it, or mix in dry browns such as rice husk or sawdust. A Thai trial composting durian husk with citrus peel 1:1 started at 78–85% moisture and never got hot (about 41 °C).</p>`],
+ ['Moisture 50–60%',`<p>Moisture is on a <b>wet-weight</b> basis. Most mixes do best at 50–60%. Squeeze test: squeeze a handful hard. One or two drops is right; no water and it crumbles = too dry; water runs out = too wet, it goes airless and smells.</p><p><b>The wet-brown trap:</b> durian husk is a brown by C:N (about 50) but holds about 85% water. Piled fresh it is far too wet. Chop and sun-dry it, or mix in dry browns such as rice husk or sawdust. A Thai trial composting durian husk with citrus peel 1:1 started at 78–85% moisture and never got hot (about 41 °C).</p>`],
  ['Not all carbon rots at the same speed',`<p>Sawdust, EFB and durian husk are high in lignin. Their carbon is tough and slow for microbes, so these can start a little higher in C:N (Cornell). <b>Shredding or pressing</b> speeds things up; most Malaysian mills shred EFB first.</p>`],
  ['Mulch and the orchard',`<p>Fresh high-carbon mulch (EFB, sawdust, straw) borrows nitrogen where it touches the soil. Dug in, it borrows more; left on the surface, it borrows less and more slowly. Soil organic matter itself is about 10:1.</p><p>Practice: keep mulch on the surface, keep a clear ring around the trunk base, keep normal fertilising, and add N only if young trees yellow. Or compost it first. The Mulch tab estimates the most N a tree's mulch can borrow.</p>`],
 ['Legume cover crops (Pueraria, Centrosema, Calopogonium)',`<p>The legume covers grown in oil palm and rubber fix nitrogen from the air. Their leaves hold about 2–4% N (Pueraria 2.35% in Selangor and 3.01% in Serdang; Centrosema 2.4–2.7%; Calopogonium 2.6–3.8%), so their C:N is low and they <b>release N</b> as they rot.</p>
@@ -1536,7 +1492,7 @@ ms:[
 <p><b>Aktinomiset:</b> datang sendiri bersama tanah, tahi, jerami dan kompos lama. Beri mereka serat, udara dan lembapan, dan balikkan lapisan kelabu di luar ke tengah.</p>
 <p><b>Bila hendak menambah:</b> mikrob melawan penyakit akar, seperti <i>Trichoderma</i>, dimasukkan selepas fasa panas, apabila longgokan sudah sejuk hampir suhu udara (pematangan); gaul semasa membalik, kemudian biar matang sekurang-kurangnya 3 minggu. Satu kajian mendapati kulat tahan panas dalam kompos 40–50 °C mengganggu <i>Trichoderma</i>; ia berkesan selepas kompos disimpan 3 minggu pada 25 °C (Chung & Hoitink 1990). Produk untuk mempercepat longgokan berserat dimasukkan semasa membina dan menyiram longgokan, ikut label.</p>
 <p><b>Keselamatan:</b> debu putih kelabu pada longgokan kering kebanyakannya spora. Sesetengah spora aktinomiset menyebabkan penyakit paru-paru alahan (paru-paru petani) jika banyak tersedut (Lacey 1997). Basahkan permukaan dahulu dan pakai topeng debu (jenis N95) semasa membalik atau mengayak kompos kering (laporan kes NIOSH).</p>`],
- ['Lembapan 45–60%',`<p>Lembapan ialah berat <b>basah</b>. Kebanyakan campuran terbaik pada 45–60% (buku Kompos; banyak panduan menyebut 50–60%). Ujian genggam: genggam kuat. Satu dua titis = tepat; tiada air dan berderai = terlalu kering; air mengalir = terlalu basah, tiada udara dan berbau.</p><p><b>Perangkap bahan perang basah:</b> kulit durian ialah bahan perang (C:N ~50) tetapi ~85% air. Jika dilonggok segar, terlalu basah. Cincang dan jemur, atau campur bahan perang kering seperti sekam padi atau habuk kayu. Kajian Thailand (kulit durian + kulit limau 1:1) bermula pada lembapan 78–85% dan tidak panas (~41 °C).</p>`],
+ ['Lembapan 50–60%',`<p>Lembapan ialah berat <b>basah</b>. Kebanyakan campuran terbaik pada 50–60%. Ujian genggam: genggam kuat. Satu dua titis = tepat; tiada air dan berderai = terlalu kering; air mengalir = terlalu basah, tiada udara dan berbau.</p><p><b>Perangkap bahan perang basah:</b> kulit durian ialah bahan perang (C:N ~50) tetapi ~85% air. Jika dilonggok segar, terlalu basah. Cincang dan jemur, atau campur bahan perang kering seperti sekam padi atau habuk kayu. Kajian Thailand (kulit durian + kulit limau 1:1) bermula pada lembapan 78–85% dan tidak panas (~41 °C).</p>`],
  ['Tidak semua karbon sama laju',`<p>Habuk kayu, EFB dan kulit durian tinggi lignin. Karbonnya keras dan lambat dimakan mikrob, jadi boleh bermula dengan C:N lebih tinggi sedikit (Cornell). <b>Mencincang atau memampat</b> mempercepat; kebanyakan kilang di Malaysia mencincang EFB dahulu.</p>`],
  ['Sungkupan dan dusun',`<p>Sungkupan segar tinggi karbon (EFB, habuk kayu, jerami) meminjam N di tempat ia menyentuh tanah. Jika dibenam, lebih banyak dipinjam; di permukaan, kurang dan lebih perlahan. Bahan organik tanah sendiri ~10:1.</p><p>Amalan: biar di permukaan, kosongkan sekeliling pangkal batang, teruskan baja biasa, tambah N hanya jika pokok muda menguning. Atau kompos dahulu. Tab Sungkupan menganggar N maksimum yang dipinjam.</p>`],
 ['Tanaman penutup kekacang (Pueraria, Centrosema, Calopogonium)',`<p>Kekacang penutup di ladang sawit dan getah mengikat nitrogen dari udara. Daunnya mengandungi kira-kira 2–4% N (Pueraria 2.35% di Selangor dan 3.01% di Serdang; Centrosema 2.4–2.7%; Calopogonium 2.6–3.8%), jadi C:N rendah dan ia <b>membebaskan N</b> semasa reput.</p>
@@ -1570,13 +1526,31 @@ ms:[
  ['Nilai ialah purata',`<p>Nilai jadual ialah purata terbitan. Setiap kelompok tahi ayam atau EFB berbeza. Bila guna sumber baharu, uji di makmal sekali dan masukkan dengan Ubah nilai atau Bahan saya.</p>`]
 ]});
 const REFS=[
- ['Tosiah Sadi (2018, second printing 2024). Kompos. Institut Penyelidikan dan Kemajuan Pertanian Malaysia (MARDI), Serdang. ISBN 978-967-936-660-0.',''],
+ ['Tosiah Sadi (2018, second printing 2024). Kompos. Institut Penyelidikan dan Kemajuan Pertanian Malaysia (MARDI), Serdang. ISBN 978-967-936-660-0. Consulted as a checklist; quoted only for its durian husk C:N.',''],
  ['Mansor A.M. et al. (2018). Ultimate and proximate analysis of Malaysia pineapple biomass from MD2 cultivar. Chem. Eng. Trans. 63:127–132.','https://www.aidic.it/cet/18/63/022.pdf'],
  ['Miito G. et al. (2021). Suitability of pineapple waste as feedstock for vermicomposting. Agric. Eng. Int.: CIGR Journal 23(4):148–159.','https://cigrjournal.org/index.php/Ejounral/article/download/6739/3745/35173'],
  ['Ahmad M.N. et al. (2011). Co-composting of oil palm frond with POME anaerobic sludge. BioResources 6(4):4762–4780.','https://bioresources.cnr.ncsu.edu/BioRes_06/BioRes_06_4_4762_Ahmad_MBHAARH_Phys_Microb_Cocompost_Palm_Sludge_1970.pdf'],
  ['Bhat S.A., Singh J., Vig A.P. (2015). Bagasse as feed material for Eisenia fetida and vermicompost. SpringerPlus 4:11.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4302158/'],
  ['Feedipedia. Pineapple leaves (fresh: dry matter 20.6%).','https://www.feedipedia.org/node/675'],
  ['Feedipedia. Sugarcane bagasse (fresh: dry matter 46%).','https://www.feedipedia.org/node/559'],
+ ['FAO: Misra, Roy, Hiraoka (2003). On-Farm Composting Methods, chapter 1 (the composting process).','https://www.fao.org/4/y5104e/y5104e05.htm'],
+ ['FAO: Misra, Roy, Hiraoka (2003). On-Farm Composting Methods, chapter 3 (large-scale: windrows and aerated piles).','https://www.fao.org/4/y5104e/y5104e07.htm'],
+ ['FAO: Misra, Roy, Hiraoka (2003). On-Farm Composting Methods, chapter 4 (vermicomposting).','https://www.fao.org/4/y5104e/y5104e08.htm'],
+ ['Rynk R. (ed.) (1992). On-Farm Composting Handbook, NRAES-54 (full text: temperature, aerated piles, moisture of finished compost, shrinkage, runoff).','https://ecommons.cornell.edu/handle/1813/67142'],
+ ['Trautmann N. (1996). Compost Physics. Cornell Waste Management Institute (keep below about 65 °C).','https://compost.css.cornell.edu/physics.html'],
+ ['Cornell Waste Management Institute (1996). Monitoring Compost Temperature.','https://compost.css.cornell.edu/monitor/monitortemp.html'],
+ ['Cornell Waste Management Institute (1996). Monitoring Compost Moisture (leachate, bulking agents).','https://compost.css.cornell.edu/monitor/monitormoisture.html'],
+ ['Harrison E. et al. (2004). Health and Safety Guidance for Small Scale Composting. Cornell Waste Management Institute.','https://cwmi.css.cornell.edu/smallscaleguidance.pdf'],
+ ['Brown N.J. (2016). Composting Safety and Health. Cornell Waste Management Institute.','https://cwmi.css.cornell.edu/CompostingSafety.pdf'],
+ ['Cornell Waste Management Institute (1996). Health Considerations (Aspergillus fumigatus, dust masks).','https://compost.css.cornell.edu/health.html'],
+ ['Better Health Channel, Victoria State Government. Gardening safety (tetanus, gloves, footwear).','https://www.betterhealth.vic.gov.au/health/healthyliving/gardening-safety'],
+ ['US EPA. Composting at Home (what to leave out, covering food scraps, bin gaps).','https://www.epa.gov/recycle/composting-home'],
+ ['JICA. Takakura Composting Method.','https://www.jica.go.jp/english/activities/issues/env_manage/study_takakura.html'],
+ ['Texas A&M AgriLife Extension. Don\'t Bag It, chapter 3: Composting Structures (garbage-can and barrel composters).','https://aggie-horticulture.tamu.edu/earthkind/landscape/dont-bag-it/chapter-3-composting-structures'],
+ ['University of Minnesota Extension. Composting in home gardens (barrel composter).','https://extension.umn.edu/managing-soil-and-nutrients/composting-home-gardens'],
+ ['Sherman R. (2017). Worms Can Recycle Your Garbage, AG-473-18. NC State Extension (covering food against fruit flies).','https://content.ces.ncsu.edu/worms-can-recycle-your-garbage'],
+ ['Los Angeles County Public Works. Smart Gardening FAQ (leachate on non-edible plants).','https://cleanla.lacounty.gov/?p=607'],
+ ['Clemson University Agricultural Service Laboratory. Compost Interpretations (pH, nitrogen, moisture of finished compost).','https://www.clemson.edu/public/regulatory/ag-srvc-lab/animal-waste/compost/lab-guidelines.html'],
  ['Noble R., Elphinstone J.G., Sansford C.E., Budge G.E., Henry C.M. (2009). Management of plant health risks associated with processing of plant-based wastes: a review. Bioresource Technology. doi:10.1016/j.biortech.2009.01.052 (author manuscript).','https://wrap.warwick.ac.uk/803/1/WRAP_Noble_0380313-050609-management_of_plant_health_risks_version_final.pdf'],
  ['Sunar N.M. et al. (2009). The process and pathogen behaviour in composting: a review (Table 3.1 after Déportes et al. 1995, Sci. Total Environ. 172:197–222).','https://arxiv.org/pdf/1404.5210'],
  ['US EPA. 40 CFR Part 503, Appendix B: processes to further reduce pathogens (composting time and temperature).','https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol32/xml/CFR-2023-title40-vol32-part503.xml'],
@@ -1665,7 +1639,7 @@ const REFS=[
 ];
 const APP_URL='https://stanleywoosweeleong.github.io/cnbalance/';
 const APP_VER='2026-11-28';
-const APP_BUILD='20261128160000'; // digits only; change it (and VERSION in sw.js) for every release so open apps show the update notice
+const APP_BUILD='20261128170000'; // digits only; change it (and VERSION in sw.js) for every release so open apps show the update notice
 const QR_SVG='<svg viewBox="0 0 37 37" width="200" height="200" role="img" aria-label="QR" shape-rendering="crispEdges" style="background:#fff;border-radius:8px"><rect width="37" height="37" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM30 21h1v1h-1zM34 21h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM2 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM29 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM34 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#000"/></svg>';
 function shareHTML(){const lbl={zh:['分享这个软件','用 WhatsApp 分享','让朋友扫这个二维码，或复制链接：','复制链接','已复制'],en:['Share this app','Share on WhatsApp','Let a friend scan this QR code, or copy the link:','Copy link','Copied'],ms:['Kongsi aplikasi ini','Kongsi di WhatsApp','Biar rakan imbas kod QR ini, atau salin pautan:','Salin pautan','Disalin']}[L()];
   const msg={zh:'碳氮配比：自己做堆肥的碳氮比、湿度计算和堆肥日志 ',en:'CN Balance: compost C:N, moisture and pile diary for farmers ',ms:'Imbangan C:N: kira C:N, lembapan dan diari longgokan kompos '}[L()]+APP_URL;
