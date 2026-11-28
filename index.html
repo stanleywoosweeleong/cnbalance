@@ -397,14 +397,14 @@ const MATS=[
  {id:'prun',n:3.1,cn:16,m:70,src:'ofch',zh:'新鲜修剪枝叶',en:'Fresh tree trimmings',ms:'Cantasan pokok segar'},
  {id:'citrus',n:1.5,cn:23.4,m:77.3,src:'mah',zh:'柑橘皮',en:'Citrus peel',ms:'Kulit limau'},
  {id:'pineplant',n:1.74,cn:25,m:79,src:'man18',zh:'黄梨叶（收成后的植株）',en:'Pineapple leaves (plant residue)',ms:'Daun nanas (sisa pokok)',
-   note:{zh:'碳氮比是用论文的碳和氮算出来的；含水只有一个鲜叶样本。《Kompos》一书列为 13:1。',en:'C:N is worked out from the paper\'s carbon and nitrogen; the moisture is from a single fresh sample. The Kompos book lists 13:1.',ms:'C:N dikira daripada karbon dan nitrogen dalam kertas itu; lembapan daripada satu sampel segar sahaja. Buku Kompos menyenaraikan 13:1.'}},
+   note:{zh:'碳氮比是用论文的碳和氮算出来的；含水只有一个鲜叶样本。',en:'C:N is worked out from the paper\'s carbon and nitrogen; the moisture is from a single fresh sample.',ms:'C:N dikira daripada karbon dan nitrogen dalam kertas itu; lembapan daripada satu sampel segar sahaja.'}},
  {id:'urea',n:46,cn:0.43,m:0,src:'chem',zh:'尿素（46% N）',en:'Urea (46% N)',ms:'Urea (46% N)',
    note:{zh:'化肥，用量很小；一次加太多会有氨味损失。',en:'Mineral fertiliser; doses are small. Too much at once is lost as ammonia.',ms:'Baja kimia; dos kecil. Terlalu banyak sekali gus hilang sebagai ammonia.'}},
  {id:'fruit',n:1.4,cn:40,m:80,src:'ofch',zh:'果渣、烂果',en:'Fruit waste',ms:'Sisa buah'},
  {id:'durian',n:0.74,cn:49.9,m:84.6,src:'mah',zh:'榴莲壳',en:'Durian husk',ms:'Kulit durian',
    note:{zh:'按碳氮比是“褐料”，但含水约 85%——先切碎晒干再堆。',en:'A brown by C:N but about 85% water — chop and sun-dry before piling.',ms:'Bahan perang mengikut C:N tetapi ~85% air — cincang dan jemur dahulu.'}},
  {id:'pinewaste',n:0.78,cn:51.9,m:70.9,src:'mii21',zh:'黄梨果渣（皮等）',en:'Pineapple fruit waste (peel etc.)',ms:'Sisa buah nanas (kulit dll.)',
-   note:{zh:'乌干达的样本，论文没说明是果实的哪些部分；偏酸（pH 4.4）。《Kompos》一书把黄梨皮列为 20–27:1。',en:'A Ugandan sample; the paper does not say which parts of the fruit. It is acidic (pH 4.4). The Kompos book lists pineapple peel at 20–27:1.',ms:'Sampel dari Uganda; kertas itu tidak menyatakan bahagian buah yang mana. Berasid (pH 4.4). Buku Kompos menyenaraikan kulit nanas pada 20–27:1.'}},
+   note:{zh:'乌干达的样本，论文没说明是果实的哪些部分；偏酸（pH 4.4）。',en:'A Ugandan sample; the paper does not say which parts of the fruit. It is acidic (pH 4.4).',ms:'Sampel dari Uganda; kertas itu tidak menyatakan bahagian buah yang mana. Berasid (pH 4.4).'}},
  {id:'efb',n:0.8,cn:52.5,m:70,src:'bar',zh:'油棕空果串（EFB）',en:'Empty fruit bunch (EFB)',ms:'Tandan kosong sawit (EFB)',
    note:{zh:'文献数值差很大（C:N 约 41–178），最好化验您那一批。',en:'Published values vary widely (C:N about 41–178); test your own batch.',ms:'Nilai terbitan sangat berbeza (C:N ~41–178); uji kelompok anda.'}},
  {id:'leaves',n:0.9,cn:54,m:38,src:'ofch',zh:'干落叶',en:'Dry fallen leaves',ms:'Daun kering gugur'},
@@ -413,12 +413,11 @@ const MATS=[
  {id:'coir',n:0.44,cn:66.1,m:6.35,src:'tri12',zh:'椰糠（椰壳粉）',en:'Coir pith (coco peat)',ms:'Habuk sabut kelapa',
    note:{zh:'这是晒干的椰糠。其他研究的碳氮比可到 75–186，差异很大。',en:'This was dried pith. Other studies report C:N of 75–186, so batches vary widely.',ms:'Ini habuk sabut kering. Kajian lain melaporkan C:N 75–186; kelompok sangat berbeza.'}},
  {id:'frond',n:0.6,cn:67.8,m:42.7,src:'ahm11',zh:'油棕叶柄（切碎）',en:'Oil palm fronds (chipped)',ms:'Pelepah kelapa sawit (dicincang)',
-   note:{zh:'这是晒过的碎叶柄；新鲜的含水约 60%，请自己量。《Kompos》一书列为 12:1（富氮），和这个实测值相反。',en:'These chips had been part-dried; fresh fronds are about 60% moisture, so check yours. The Kompos book lists 12:1 (nitrogen-rich), the opposite of this measured value.',ms:'Cincangan ini telah separa dijemur; pelepah segar ~60% lembapan, jadi semak bahan anda. Buku Kompos menyenaraikan 12:1 (kaya nitrogen), bertentangan dengan nilai diukur ini.'}},
- {id:'corncob',n:0.6,cn:98,m:15,src:'ofch',zh:'玉米芯（风干）',en:'Corn cobs (air-dry)',ms:'Tongkol jagung (kering udara)',
-   note:{zh:'《Kompos》一书列为 30:1。',en:'The Kompos book lists 30:1.',ms:'Buku Kompos menyenaraikan 30:1.'}},
+   note:{zh:'这是晒过的碎叶柄；新鲜的含水约 60%，请自己量。',en:'These chips had been part-dried; fresh fronds are about 60% moisture, so check yours.',ms:'Cincangan ini telah separa dijemur; pelepah segar ~60% lembapan, jadi semak bahan anda.'}},
+ {id:'corncob',n:0.6,cn:98,m:15,src:'ofch',zh:'玉米芯（风干）',en:'Corn cobs (air-dry)',ms:'Tongkol jagung (kering udara)'},
  {id:'husk',n:0.3,cn:121,m:14,src:'ofch',zh:'谷壳',en:'Rice husk',ms:'Sekam padi'},
  {id:'bagasse',n:0.26,cn:214,m:54,src:'bha15',zh:'甘蔗渣',en:'Sugarcane bagasse',ms:'Hampas tebu',
-   note:{zh:'含氮很低。新鲜蔗渣含水差别大（约 37–69%），请自己量。《Kompos》一书列为 50–78:1。',en:'Very low in nitrogen. Fresh bagasse varies a lot in moisture (about 37–69%), so check yours. The Kompos book lists 50–78:1.',ms:'Nitrogen sangat rendah. Lembapan hampas segar sangat berbeza (~37–69%), jadi semak bahan anda. Buku Kompos menyenaraikan 50–78:1.'}},
+   note:{zh:'含氮很低。新鲜蔗渣含水差别大（约 37–69%），请自己量。',en:'Very low in nitrogen. Fresh bagasse varies a lot in moisture (about 37–69%), so check yours.',ms:'Nitrogen sangat rendah. Lembapan hampas segar sangat berbeza (~37–69%), jadi semak bahan anda.'}},
  {id:'sawdust',n:0.11,cn:511,m:39,src:'corn',zh:'木屑',en:'Sawdust',ms:'Habuk kayu'},
  {id:'card',n:0.10,cn:563,m:8,src:'ofch',zh:'纸皮（瓦楞纸箱）',en:'Cardboard',ms:'Kadbod'}
 ];
@@ -674,8 +673,7 @@ Object.assign(T.zh,{
  tr_hot:`超过 65 °C`,tr_hot_x:`翻堆散热、让空气进去，目标约 60 °C。超过 65 °C 有益微生物会死亡，堆也会变干（《Kompos》一书）；77 °C 是安全标准的上限。`,
  tr_flies:`家蝇或蛆`,tr_flies_x:`新鲜粪便或厨余露在表面。新料上面盖一层褐料或熟堆肥；保持高温，把外层翻进中心。不要放肉类。还有的话，喷 EM（农资店有卖）并多翻几次（《Kompos》一书）。`,
  tr_fruitfly:`果蝇`,tr_fruitfly_x:`不要让果渣放着烂：每天的果渣当天放进堆里并盖好（《Kompos》一书）。`,
- tr_leach:`堆底流出液体（渗滤液）`,tr_leach_x:`收集起来。兑水稀释后用来浇植物，或者倒回干的堆肥里（《Kompos》一书）。`,
- tr_spore:`很干，布满霉菌孢子`,tr_spore_x:`淋湿后重新翻拌；如果还是不热，加一些富氮材料（《Kompos》一书）。翻堆时戴防尘口罩。`,
+ tr_leach:`堆底流出液体（渗滤液）`,tr_leach_x:`收集起来。兑水稀释后用来浇植物，或者倒回干的堆肥里（《Kompos》一书）。`,tr_spore_x:`淋湿后重新翻拌；如果还是不热，加一些富氮材料（《Kompos》一书）。翻堆时戴防尘口罩。`,
  tr_soupy:`厨余让堆太湿`,tr_soupy_x:`加干料。汤水、带汁的食物先沥干再放；熟的剩饭菜要和生的厨余拌在一起（《Kompos》一书）。`
 });
 Object.assign(T.en,{
@@ -684,8 +682,7 @@ Object.assign(T.en,{
  tr_hot:`Above 65 °C`,tr_hot_x:`Turn it to release heat and let air in; aim for about 60 °C. Above 65 °C useful microbes die and the pile dries out (the Kompos book); 77 °C is the safety standard's upper limit.`,
  tr_flies:`Houseflies or maggots`,tr_flies_x:`Fresh manure or food waste is exposed on the surface. Cover new material with a layer of browns or finished compost; keep the pile hot and turn the outer layer into the centre. Leave out meat waste. If they persist, spray EM (sold at farm supply shops) and turn more often (the Kompos book).`,
  tr_fruitfly:`Fruit flies`,tr_fruitfly_x:`Don't leave fruit waste out to rot: put each day's waste into the pile the same day and cover it (the Kompos book).`,
- tr_leach:`Liquid draining from the pile (leachate)`,tr_leach_x:`Collect it. Dilute it with water and use it to water plants, or pour it back onto dry compost (the Kompos book).`,
- tr_spore:`Very dry and full of mould spores`,tr_spore_x:`Wet it and turn it again; if it stays cool, add some nitrogen-rich material (the Kompos book). Wear a dust mask while turning.`,
+ tr_leach:`Liquid draining from the pile (leachate)`,tr_leach_x:`Collect it. Dilute it with water and use it to water plants, or pour it back onto dry compost (the Kompos book).`,tr_spore_x:`Wet it and turn it again; if it stays cool, add some nitrogen-rich material (the Kompos book). Wear a dust mask while turning.`,
  tr_soupy:`Too wet from food waste`,tr_soupy_x:`Add dry material. Drain soups and gravy before adding food; mix cooked leftovers with raw kitchen scraps (the Kompos book).`
 });
 Object.assign(T.ms,{
@@ -694,8 +691,7 @@ Object.assign(T.ms,{
  tr_hot:`Melebihi 65 °C`,tr_hot_x:`Balikkan untuk lepaskan haba dan masukkan udara; sasarkan sekitar 60 °C. Melebihi 65 °C mikrob berguna mati dan longgokan menjadi kering (buku Kompos); 77 °C ialah had atas piawaian keselamatan.`,
  tr_flies:`Lalat rumah atau ulat`,tr_flies_x:`Tahi segar atau sisa makanan terdedah di permukaan. Tutup bahan baru dengan selapis bahan perang atau kompos matang; kekalkan panas dan balikkan lapisan luar ke tengah. Elakkan sisa daging. Jika masih ada, sembur EM (dijual di kedai bekalan pertanian) dan balikkan lebih kerap (buku Kompos).`,
  tr_fruitfly:`Lalat buah`,tr_fruitfly_x:`Jangan biarkan sisa buah membusuk: masukkan sisa setiap hari ke dalam longgokan pada hari yang sama dan tutup (buku Kompos).`,
- tr_leach:`Cecair mengalir dari longgokan (leachate)`,tr_leach_x:`Kumpulkan. Cairkan dengan air dan guna untuk menyiram pokok, atau tuang semula ke atas kompos yang kering (buku Kompos).`,
- tr_spore:`Sangat kering dan penuh spora kulat`,tr_spore_x:`Basahkan dan balikkan semula; jika masih tidak panas, tambah bahan kaya nitrogen (buku Kompos). Pakai topeng habuk semasa membalik.`,
+ tr_leach:`Cecair mengalir dari longgokan (leachate)`,tr_leach_x:`Kumpulkan. Cairkan dengan air dan guna untuk menyiram pokok, atau tuang semula ke atas kompos yang kering (buku Kompos).`,tr_spore_x:`Basahkan dan balikkan semula; jika masih tidak panas, tambah bahan kaya nitrogen (buku Kompos). Pakai topeng habuk semasa membalik.`,
  tr_soupy:`Terlalu basah kerana sisa makanan`,tr_soupy_x:`Tambah bahan kering. Toskan sup dan kuah sebelum dimasukkan; campurkan sisa makanan bermasak dengan sisa dapur mentah (buku Kompos).`
 });
 (function(){
@@ -780,17 +776,6 @@ zh:[
 <li>所以盐分高的堆肥要少用、多掺泥土，不要用在幼苗上。</li>
 <li>量法不同，数字就不同：1:5（堆肥比水）的读数比饱和浸提法低 2–5 倍（俄勒冈州立大学）。要问化验所用的是哪一种。</li></ul>
 <p><b>重金属：</b>加拿大较严格一级（CCME A 类）的上限，按干重毫克/公斤：砷 13、镉 3、铜 400、铅 150、汞 0.8、锌 700。马来西亚 MS 1517:2012（转引自 Lim 等 2017）：砷 50、镉 5、铅 300、汞 2、铬 200、镍 150。</p>`],
-['没熟的堆肥有什么害处，熟堆肥有什么好处',`<p>没有走完全部阶段的材料不算堆肥（《Kompos》一书）。用了会有这些风险：</p>
-<ul><li><b>毒害植物：</b>没熟的材料里氮多是铵；又热又湿时变成氨，伤植物而且发臭。里面还有不稳定的有机酸，对种子和植物有毒。</li>
-<li><b>土壤缺氮：</b>碳还远多于氮时，微生物会继续抢土里的氮，土壤氮突然下降。</li>
-<li><b>土壤缺氧：</b>还在腐烂的材料埋进土里，微生物继续用土里的氧气，根就不够用。</li>
-<li><b>污染水源：</b>多余的氨和硝酸盐渗进地下水；植物吸收过多，果实品质也会下降。</li></ul>
-<p><b>熟堆肥的好处：</b></p>
-<ul><li>含有植物需要的养分，可以少用化肥。</li>
-<li>改善土壤结构，特别是黏土和沙土，大雨时养分不容易流失。</li>
-<li>土壤吸水更多，水分流失更慢，保持湿润。</li>
-<li>增加土壤微生物的种类。</li>
-<li>改善土壤通气。</li></ul>`],
 ['卫生和安全',`<p>《Kompos》一书第 7 章的做法：</p>
 <ul class="chk"><li><b>手套：</b>处理废料和堆肥时一定要戴。选耐用、抓得稳、大小合适、不会让皮肤过敏的；有湿疹等皮肤过敏的人更要戴，以免加重。脱的时候不要让手套外面碰到皮肤，用过的丢进指定的桶。</li>
 <li><b>洗手七步：</b>① 抹肥皂，掌心对掌心搓；② 搓手背和手背一侧的指缝；③ 掌心相对搓指缝；④ 手指互扣，搓指缝和掌心；⑤ 握住拇指转着搓，两边都做；⑥ 指尖在另一只手的掌心里搓，左右交替；⑦ 搓两边手腕。</li>
@@ -799,22 +784,7 @@ zh:[
 <li><b>受伤：</b>马上把伤口洗干净，涂消毒药水，以免感染。</li>
 <li><b>工具：</b>选合自己力气的工具，避免伤到腰、背和肩。生锈或坏掉的工具不要用。用完洗净晾干，定期检查保养。</li>
 <li><b>健康检查：</b>长期做堆肥的工人要定期检查身体；场地的气体排放由有资格的人检测。</li>
-<li><b>学校：</b>要向所有学生讲清楚卫生和安全，并事先了解哪些学生有哮喘、皮肤过敏等问题。</li></ul>`],
-['气味和邻居',`<p><b>臭味从哪里来（《Kompos》一书）：</b></p>
-<ul><li><b>缺氧：</b>厌氧微生物占上风，产生硫化氢，像臭鸡蛋或硫磺味。</li>
-<li><b>碳氮比太低：</b>多余的氮变成氨跑到空气里。氨浓度很低就闻得到，而且跑掉的是氮，堆肥品质也跟着下降。</li></ul>
-<p><b>选地点：</b>离住家、学校这类地方要有足够距离。在学校或社区里，选有遮盖、远离食堂、咖啡店和人群聚集处的位置，中间最好留一段缓冲带。</p>
-<p><b>处理原料：</b>厨余收集前放了好几天就会发臭，所以要尽快处理；最好从源头减少浪费。</p>
-<p><b>在堆肥场：</b></p>
-<ul><li>配料时把碳氮比配对。</li>
-<li>湿度要合适，避免缺氧。</li>
-<li>翻堆让微生物有足够的氧气。</li></ul>`],
-['堆里住着谁（补充）',`<p>《Kompos》一书第 3 章点名的常见种类：</p>
-<ul><li><b>细菌：</b>数量最多，升温期（25–45 °C）由它们开始分解。常见的有芽孢杆菌（<i>Bacillus</i>）、假单胞菌（<i>Pseudomonas</i>）和黄杆菌（<i>Flavobacterium</i>）。超过 40 °C 由耐热细菌接手，多是芽孢杆菌；它能形成厚壁的芽孢，耐热、耐冷、耐干、耐饿。</li>
-<li><b>放线菌：</b>堆肥里第二多的微生物，通常在起堆约一个星期后占优势。喜欢中性到微碱、湿润又通气的材料；有些耐热，能在 50–60 °C 生活。能分解木质素。最常见的是链霉菌（<i>Streptomyces</i>）和弗兰克氏菌（<i>Frankia</i>）。</li>
-<li><b>真菌：</b>包括霉菌和酵母，菌丝布满整个堆，帮助通气并分解木质素和纤维素。大多数不耐热，堆热时多在外层。常见的有曲霉（<i>Aspergillus</i>）、毛霉（<i>Mucor</i>）和木霉（<i>Trichoderma</i>）；嗜热毛壳菌（<i>Chaetomium thermophilum</i>）能熬过高温期。</li>
-<li><b>其他小动物：</b>蚯蚓、蜗牛、蜘蛛、甲虫、蚂蚁、白蚁等，作用较小。</li></ul>
-<p>微生物除了碳和氮，还需要磷、钾和微量元素。</p>`]
+<li><b>学校：</b>要向所有学生讲清楚卫生和安全，并事先了解哪些学生有哮喘、皮肤过敏等问题。</li></ul>`]
 ],
 en:[
 ['Other ways to compost: box, windrow, bin, tumbler, Takakura, worms',`<p>The Pile tab follows a turned pile. The Kompos book describes these other methods:</p>
@@ -850,17 +820,6 @@ en:[
 <li>So with salty compost, use less, blend it with more soil, and keep it away from seedlings.</li>
 <li>The method changes the number: a 1:5 compost-to-water reading is 2–5 times lower than a saturated paste reading (Oregon State University). Ask the lab which one it used.</li></ul>
 <p><b>Heavy metals:</b> Canada's limits for its stricter grade (CCME Category A), in mg/kg dry weight: arsenic 13, cadmium 3, copper 400, lead 150, mercury 0.8, zinc 700. Malaysia's MS 1517:2012, as quoted by Lim et al. (2017): arsenic 50, cadmium 5, lead 300, mercury 2, chromium 200, nickel 150.</p>`],
-['What unfinished compost does, and what finished compost gives',`<p>Material that has not gone through every stage is not compost (the Kompos book). Using it carries these risks:</p>
-<ul><li><b>It poisons plants.</b> The nitrogen in unfinished material is mostly ammonium; in hot, wet conditions it turns to ammonia, which harms plants and stinks. It also holds unstable organic acids that are toxic to seeds and plants.</li>
-<li><b>It leaves the soil short of nitrogen.</b> While carbon still far outweighs nitrogen, the microbes keep taking nitrogen from the soil, and soil nitrogen drops suddenly.</li>
-<li><b>It leaves the soil short of oxygen.</b> Material that is still rotting keeps using the oxygen in the soil, so roots do not get enough.</li>
-<li><b>It pollutes water.</b> Excess ammonia and nitrate leach into groundwater; plants that take up too much also give poorer fruit.</li></ul>
-<p><b>What finished compost gives:</b></p>
-<ul><li>Nutrients plants need, so less chemical fertiliser.</li>
-<li>Better soil structure, especially in clay and sandy soils, so nutrients are not washed out as fast by heavy rain.</li>
-<li>Soil that takes in more water, loses it more slowly and stays moist.</li>
-<li>A wider range of soil microbes.</li>
-<li>Better soil aeration.</li></ul>`],
 ['Hygiene and safety',`<p>From chapter 7 of the Kompos book:</p>
 <ul class="chk"><li><b>Gloves:</b> always wear them when handling waste and compost. Choose gloves that are tough, grip well, fit, and do not irritate your skin; people with eczema or other skin allergies need them most. Take them off without letting the outside touch your skin, and throw used gloves in the bin set aside for them.</li>
 <li><b>Wash hands in seven steps:</b> ① soap, then rub palm to palm; ② rub the backs of the hands and between the fingers from the back; ③ rub between the fingers, palms together; ④ lock the fingers and rub the gaps and palms; ⑤ rub each thumb by turning it inside the other fist; ⑥ rub the fingertips in the opposite palm, both hands; ⑦ rub both wrists.</li>
@@ -869,22 +828,7 @@ en:[
 <li><b>Injuries:</b> wash the wound clean and put antiseptic on it straight away to prevent infection.</li>
 <li><b>Tools:</b> choose tools that match your strength, to avoid straining your back, waist and shoulders. Do not use rusty or damaged tools. Clean and dry them after use, and check and maintain them regularly.</li>
 <li><b>Health checks:</b> people who work with compost regularly should have periodic health checks; gas emissions at the site should be tested by qualified people.</li>
-<li><b>Schools:</b> explain hygiene and safety to every pupil, and find out beforehand which pupils have asthma, skin allergies or similar conditions.</li></ul>`],
-['Smell and neighbours',`<p><b>Where the smell comes from (the Kompos book):</b></p>
-<ul><li><b>Lack of air:</b> anaerobic microbes take over and make hydrogen sulphide, which smells of rotten eggs or sulphur.</li>
-<li><b>C:N too low:</b> the surplus nitrogen escapes as ammonia. You can smell ammonia at very low levels, and what is escaping is nitrogen, so the compost gets poorer too.</li></ul>
-<p><b>Choosing the spot:</b> keep a good distance from houses, schools and similar places. In a school or community, pick a sheltered spot away from the canteen, cafés and places where people gather, ideally with a buffer strip in between.</p>
-<p><b>Handling the material:</b> food waste that sits for days before collection already smells, so compost it promptly; better still, cut waste at the source.</p>
-<p><b>At the composting site:</b></p>
-<ul><li>Get the C:N right when you make the mix.</li>
-<li>Keep the moisture right so it does not go airless.</li>
-<li>Turn the pile so the microbes get enough oxygen.</li></ul>`],
-['Who lives in the pile (more detail)',`<p>The common kinds named in chapter 3 of the Kompos book:</p>
-<ul><li><b>Bacteria:</b> the most numerous; they start the breakdown in the warm-up stage (25–45 °C). Common ones are <i>Bacillus</i>, <i>Pseudomonas</i> and <i>Flavobacterium</i>. Above 40 °C heat-loving bacteria take over, mostly <i>Bacillus</i>, which forms thick-walled spores that survive heat, cold, drying and hunger.</li>
-<li><b>Actinomycetes:</b> the second most numerous; they usually dominate about a week after the pile is built. They like neutral to slightly alkaline, moist, well-aired material; some tolerate heat and live at 50–60 °C. They can break down lignin. The most common are <i>Streptomyces</i> and <i>Frankia</i>.</li>
-<li><b>Fungi:</b> moulds and yeasts; their threads spread through the whole pile, help air move and break down lignin and cellulose. Most cannot take heat and stay in the outer layer while the pile is hot. Common ones are <i>Aspergillus</i>, <i>Mucor</i> and <i>Trichoderma</i>; <i>Chaetomium thermophilum</i> survives the hot stage.</li>
-<li><b>Other small animals:</b> earthworms, snails, spiders, beetles, ants, termites and others play a small part.</li></ul>
-<p>Besides carbon and nitrogen, the microbes also need phosphorus, potassium and trace elements.</p>`]
+<li><b>Schools:</b> explain hygiene and safety to every pupil, and find out beforehand which pupils have asthma, skin allergies or similar conditions.</li></ul>`]
 ],
 ms:[
 ['Kaedah lain: kotak, windrow, tong, tumbler, Takakura, cacing',`<p>Tab Longgokan mengikut kaedah longgokan yang dibalik. Buku Kompos menerangkan kaedah lain ini:</p>
@@ -920,17 +864,6 @@ ms:[
 <li>Jadi untuk kompos bergaram tinggi, guna kurang, campur dengan lebih banyak tanah dan jauhkan daripada anak benih.</li>
 <li>Kaedah mengubah angka: bacaan 1:5 (kompos kepada air) adalah 2–5 kali lebih rendah daripada bacaan pes tepu (Oregon State University). Tanya makmal kaedah yang digunakan.</li></ul>
 <p><b>Logam berat:</b> had Kanada untuk gred yang lebih ketat (CCME Kategori A), dalam mg/kg berat kering: arsenik 13, kadmium 3, kuprum 400, plumbum 150, merkuri 0.8, zink 700. MS 1517:2012 Malaysia, seperti dipetik oleh Lim et al. (2017): arsenik 50, kadmium 5, plumbum 300, merkuri 2, kromium 200, nikel 150.</p>`],
-['Kesan kompos belum matang, dan faedah kompos matang',`<p>Bahan yang tidak melalui semua fasa bukan kompos (buku Kompos). Menggunakannya membawa risiko ini:</p>
-<ul><li><b>Meracuni tanaman (fitotoksisiti).</b> Nitrogen dalam bahan belum matang kebanyakannya ammonium; dalam keadaan panas dan lembap ia bertukar kepada ammonia yang merosakkan tanaman dan berbau. Ia juga mengandungi asid organik tidak stabil yang toksik kepada biji benih dan tumbuhan.</li>
-<li><b>Tanah kekurangan nitrogen.</b> Selagi karbon jauh melebihi nitrogen, mikrob terus mengambil nitrogen dari tanah, dan nitrogen tanah turun mendadak.</li>
-<li><b>Tanah kekurangan oksigen.</b> Bahan yang masih mereput terus menggunakan oksigen dalam tanah, jadi akar tidak mendapat cukup.</li>
-<li><b>Mencemar air.</b> Ammonia dan nitrat berlebihan meresap ke air bawah tanah; tumbuhan yang menyerap terlalu banyak juga menghasilkan buah kurang berkualiti.</li></ul>
-<p><b>Faedah kompos matang:</b></p>
-<ul><li>Nutrien yang diperlukan tanaman, jadi kurang baja kimia.</li>
-<li>Struktur tanah lebih baik, terutama tanah liat dan berpasir, supaya nutrien tidak cepat hilang akibat hujan lebat.</li>
-<li>Tanah menyerap lebih banyak air, lambat kehilangan air dan kekal lembap.</li>
-<li>Kepelbagaian mikrob tanah bertambah.</li>
-<li>Pengudaraan tanah lebih baik.</li></ul>`],
 ['Kebersihan dan keselamatan',`<p>Daripada Bab 7 buku Kompos:</p>
 <ul class="chk"><li><b>Sarung tangan:</b> sentiasa pakai semasa mengurus sisa dan kompos. Pilih yang tahan, mudah menggenggam, bersaiz sesuai dan tidak menyebabkan alahan kulit; mereka yang ada ekzema atau alahan kulit paling memerlukannya. Tanggalkan tanpa bahagian luar menyentuh kulit, dan buang sarung tangan terpakai di tong yang dikhaskan.</li>
 <li><b>Tujuh langkah mencuci tangan:</b> ① sabun, gosok tapak tangan dengan tapak tangan; ② gosok belakang tangan dan celah jari dari belakang; ③ gosok celah jari, tapak tangan bertemu; ④ kunci jari dan gosok celah jari serta tapak tangan; ⑤ gosok setiap ibu jari dengan memutarnya dalam genggaman; ⑥ gosok hujung jari dalam tapak tangan sebelah, silih berganti; ⑦ gosok kedua-dua pergelangan tangan.</li>
@@ -939,22 +872,7 @@ ms:[
 <li><b>Kecederaan:</b> basuh luka dengan bersih dan sapu antiseptik secepat mungkin untuk mengelakkan jangkitan.</li>
 <li><b>Peralatan:</b> pilih alat yang sesuai dengan kekuatan anda untuk mengelakkan ketegangan belakang, pinggang dan bahu. Jangan guna alat berkarat atau rosak. Bersihkan dan keringkan selepas guna, serta periksa dan selenggara dari masa ke masa.</li>
 <li><b>Pemeriksaan kesihatan:</b> pekerja pengomposan perlu menjalani pemeriksaan kesihatan berkala; pelepasan gas di tapak perlu diuji oleh pihak bertauliah.</li>
-<li><b>Sekolah:</b> terangkan kebersihan dan keselamatan kepada semua murid, dan kenal pasti lebih awal murid yang ada lelah, alahan kulit atau seumpamanya.</li></ul>`],
-['Bau dan jiran',`<p><b>Punca bau (buku Kompos):</b></p>
-<ul><li><b>Kurang udara:</b> mikrob anaerobik menguasai dan menghasilkan hidrogen sulfida, berbau seperti telur busuk atau sulfur.</li>
-<li><b>C:N terlalu rendah:</b> nitrogen berlebihan terlepas sebagai ammonia. Ammonia dapat dihidu pada kepekatan sangat rendah, dan yang hilang itu nitrogen, jadi kualiti kompos turut menurun.</li></ul>
-<p><b>Memilih tapak:</b> jauhkan dari rumah, sekolah dan tempat seumpamanya. Di sekolah atau komuniti, pilih tapak terlindung yang jauh dari kantin, kafe dan tempat orang berkumpul, sebaik-baiknya dengan zon penampan di antaranya.</p>
-<p><b>Mengurus bahan:</b> sisa makanan yang disimpan beberapa hari sebelum dikutip sudah berbau, jadi kompos segera; lebih baik lagi, kurangkan pembaziran di punca.</p>
-<p><b>Di tapak pengomposan:</b></p>
-<ul><li>Pastikan C:N betul semasa menyediakan campuran.</li>
-<li>Pastikan lembapan sesuai supaya tidak menjadi anaerobik.</li>
-<li>Balikkan longgokan supaya mikrob mendapat cukup oksigen.</li></ul>`],
-['Siapa yang hidup dalam longgokan (lebih terperinci)',`<p>Jenis biasa yang dinamakan dalam Bab 3 buku Kompos:</p>
-<ul><li><b>Bakteria:</b> paling banyak; memulakan penguraian dalam fasa memanas (25–45 °C). Yang biasa ialah <i>Bacillus</i>, <i>Pseudomonas</i> dan <i>Flavobacterium</i>. Melebihi 40 °C bakteria termofilik mengambil alih, kebanyakannya <i>Bacillus</i>, yang membentuk endospora berdinding tebal yang tahan panas, sejuk, kering dan ketiadaan makanan.</li>
-<li><b>Aktinomiset:</b> kedua terbanyak; biasanya mendominasi kira-kira seminggu selepas longgokan dibina. Suka bahan neutral hingga sedikit beralkali, lembap dan berudara baik; sesetengahnya tahan panas dan hidup pada 50–60 °C. Boleh mengurai lignin. Yang paling biasa ialah <i>Streptomyces</i> dan <i>Frankia</i>.</li>
-<li><b>Kulat:</b> kulapuk dan yis; hifanya tersebar di seluruh longgokan, membantu pengudaraan dan mengurai lignin serta selulosa. Kebanyakannya tidak tahan panas dan berada di bahagian luar semasa longgokan panas. Yang biasa ialah <i>Aspergillus</i>, <i>Mucor</i> dan <i>Trichoderma</i>; <i>Chaetomium thermophilum</i> bertahan dalam fasa panas.</li>
-<li><b>Haiwan kecil lain:</b> cacing tanah, siput, labah-labah, kumbang, semut, anai-anai dan lain-lain memainkan peranan kecil.</li></ul>
-<p>Selain karbon dan nitrogen, mikrob juga memerlukan fosforus, kalium dan unsur surih.</p>`]
+<li><b>Sekolah:</b> terangkan kebersihan dan keselamatan kepada semua murid, dan kenal pasti lebih awal murid yang ada lelah, alahan kulit atau seumpamanya.</li></ul>`]
 ]});
 
 /* ---------- units (sack / bucket / barrow) ---------- */
@@ -1186,10 +1104,10 @@ function icon(k){
    flies:pile+`<g fill="var(--ink)"><ellipse cx="20" cy="16" rx="3" ry="2"/><ellipse cx="34" cy="10" rx="3" ry="2"/><ellipse cx="44" cy="18" rx="3" ry="2"/></g><g stroke="var(--ink2)" stroke-width="1.5" fill="none"><path d="M18 14 l-3 -3 M22 14 l3 -3 M32 8 l-3 -3 M36 8 l3 -3 M42 16 l-3 -3 M46 16 l3 -3"/></g>`,
    dry:`<path d="M6 54 Q18 26 32 24 Q46 26 58 54 Z" fill="var(--surface2)" stroke="var(--bark)" stroke-width="2.5"/><path d="M20 44 l6 -6 l-2 6 l6 -4 M38 46 l4 -8 l2 6" stroke="var(--bark)" stroke-width="2" fill="none"/><circle cx="50" cy="14" r="7" fill="var(--warn)"/>`};
   I.leach=pile+`<path d="M4 58 q14 -5 28 0 t28 0" stroke="var(--water)" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 40 q-4 7 0 9 q4 -2 0 -9z" fill="var(--water)"/>`;
-  I.fruitfly=I.flies;I.spore=I.dry;I.soupy=I.rotten;
+  I.fruitfly=I.flies;I.soupy=I.rotten;
   return b+I[k]+`</svg>`}
 function troubleHTML(){
-  const items=['ammonia','rotten','soupy','leach','cold','hot','flies','fruitfly','dry','spore'];
+  const items=['ammonia','rotten','soupy','leach','cold','hot','flies','fruitfly','dry'];
   return `<details><summary>${t('troubleT')}</summary><div class="in"><div class="tl">${items.map(k=>`<div class="cz" style="border-color:var(--bark);background:var(--surface2);flex-direction:row;gap:12px;align-items:flex-start">${icon(k)}<div style="min-width:0"><b>${t('tr_'+k)}</b><p style="margin:4px 0 0">${t('tr_'+k+'_x')}</p></div></div>`).join('')}</div></div></details>`}
 
 /* ---------- math ---------- */
@@ -1523,7 +1441,7 @@ zh:[
 <p><b>什么时候加：</b>对付根病的菌（例如木霉菌 Trichoderma）要等高温期过后、堆子降到接近气温（腐熟期）才加，翻堆时混匀，再让它腐熟至少 3 星期。研究发现 40–50 °C 堆肥里的耐热真菌会干扰木霉菌，堆肥在 25 °C 放 3 星期后才有效（Chung 与 Hoitink 1990）。帮忙加快纤维堆的产品，按产品说明在起堆、浇水时混入。</p>
 <p><b>安全：</b>干堆表面灰白色的粉多是孢子。有些放线菌孢子吸入多了会引起过敏性肺病（农夫肺）（Lacey 1997）。翻堆或筛干堆肥时先洒湿表面，戴防尘口罩（N95 类）（美国 NIOSH 个案）。</p>`],
  ['含水量 45–60%',`<p>含水量按<b>湿重</b>算。大部分材料以 45–60% 为好（《Kompos》一书；不少指南写 50–60%）。手捏测试：用力捏一把，滴一两滴水就对了；捏不出水又松散 = 太干；水一直流 = 太湿、会缺氧发臭。</p><p><b>湿的褐料陷阱：</b>榴莲壳碳氮比约 50（褐料），但含水约 85%。直接堆会太湿。先切碎晒干，或配谷壳、木屑这类干的褐料。泰国研究把榴莲壳和柑橘皮 1:1 堆，起始含水 78–85%，堆不热（只到约 41 °C）。</p>`],
- ['不是所有碳都一样快',`<p>木屑、空果串、榴莲壳含很多木质素，碳很“硬”，微生物吃得慢。所以这类材料起堆碳氮比可以偏高一点（康奈尔）。<b>切碎、压碎</b>能加快分解——马来西亚大多数油棕厂都先把空果串切碎。</p><p><b>分解的先后次序</b>（《Kompos》一书）：糖和淀粉 &gt; 半纤维素 &gt; 纤维素 = 几丁质 &gt; 木质素。所以水果和蔬菜烂得最快，干叶和木质材料最慢。</p>`],
+ ['不是所有碳都一样快',`<p>木屑、空果串、榴莲壳含很多木质素，碳很“硬”，微生物吃得慢。所以这类材料起堆碳氮比可以偏高一点（康奈尔）。<b>切碎、压碎</b>能加快分解——马来西亚大多数油棕厂都先把空果串切碎。</p>`],
  ['覆盖物与果园',`<p>新鲜的高碳覆盖物（空果串、木屑、稻草）铺在树下，会在接触土壤的地方借氮。翻进土里借得更多，铺在表面借得少、慢。土壤有机质本身约 10:1。</p><p>做法：铺表面不翻土；树头周围留空位；照常施肥；小树发黄才补氮。或者先堆成熟再铺。在“覆盖”页可以算每棵树最多会被借多少氮。</p>`],
 ['豆科覆盖作物（Pueraria、Centrosema、Calopogonium）',`<p>油棕、橡胶园常种的豆科覆盖作物会从空气中固氮。它们的叶子含氮约 2–4%（Pueraria 在雪兰莪 2.35%、沙登 3.01%；Centrosema 2.4–2.7%；Calopogonium 2.6–3.8%），碳氮比低，烂的时候会<b>放氮</b>。</p>
 <ul><li>Centrosema 每英亩每年固氮约 49–109 公斤；马来西亚年轻油棕园的 Pueraria 约 61 公斤（PROSEA；Lehmann 等）。</li>
@@ -1571,7 +1489,7 @@ en:[
 <p><b>When to add:</b> microbes against root disease, such as <i>Trichoderma</i>, go in after the hot stage, once the pile has cooled to near air temperature (curing); mix them in while turning, then let it cure at least 3 weeks. In a study, heat-loving fungi in 40–50 °C compost interfered with <i>Trichoderma</i>; it worked after the compost had sat 3 weeks at 25 °C (Chung & Hoitink 1990). Products meant to speed up a fibrous pile go in while building and wetting the pile, as the label says.</p>
 <p><b>Safety:</b> the grey-white dust on a dry pile is mostly spores. Some actinomycete spores cause an allergic lung disease (farmer's lung) when breathed in large amounts (Lacey 1997). Wet the surface first and wear a dust mask (N95 type) when turning or sieving dry compost (NIOSH case report).</p>`],
  ['Moisture 45–60%',`<p>Moisture is on a <b>wet-weight</b> basis. Most mixes do best at 45–60% (the Kompos book; many guides say 50–60%). Squeeze test: squeeze a handful hard. One or two drops is right; no water and it crumbles = too dry; water runs out = too wet, it goes airless and smells.</p><p><b>The wet-brown trap:</b> durian husk is a brown by C:N (about 50) but holds about 85% water. Piled fresh it is far too wet. Chop and sun-dry it, or mix in dry browns such as rice husk or sawdust. A Thai trial composting durian husk with citrus peel 1:1 started at 78–85% moisture and never got hot (about 41 °C).</p>`],
- ['Not all carbon rots at the same speed',`<p>Sawdust, EFB and durian husk are high in lignin. Their carbon is tough and slow for microbes, so these can start a little higher in C:N (Cornell). <b>Shredding or pressing</b> speeds things up; most Malaysian mills shred EFB first.</p><p><b>The order of breakdown</b> (the Kompos book): sugars and starch &gt; hemicellulose &gt; cellulose = chitin &gt; lignin. So fruit and vegetables rot fastest, and dry leaves and woody material slowest.</p>`],
+ ['Not all carbon rots at the same speed',`<p>Sawdust, EFB and durian husk are high in lignin. Their carbon is tough and slow for microbes, so these can start a little higher in C:N (Cornell). <b>Shredding or pressing</b> speeds things up; most Malaysian mills shred EFB first.</p>`],
  ['Mulch and the orchard',`<p>Fresh high-carbon mulch (EFB, sawdust, straw) borrows nitrogen where it touches the soil. Dug in, it borrows more; left on the surface, it borrows less and more slowly. Soil organic matter itself is about 10:1.</p><p>Practice: keep mulch on the surface, keep a clear ring around the trunk base, keep normal fertilising, and add N only if young trees yellow. Or compost it first. The Mulch tab estimates the most N a tree's mulch can borrow.</p>`],
 ['Legume cover crops (Pueraria, Centrosema, Calopogonium)',`<p>The legume covers grown in oil palm and rubber fix nitrogen from the air. Their leaves hold about 2–4% N (Pueraria 2.35% in Selangor and 3.01% in Serdang; Centrosema 2.4–2.7%; Calopogonium 2.6–3.8%), so their C:N is low and they <b>release N</b> as they rot.</p>
 <ul><li>Centrosema fixes about 49–109 kg N per acre per year; Pueraria about 61 kg per acre in young Malaysian oil palm (PROSEA; Lehmann et al.).</li>
@@ -1619,7 +1537,7 @@ ms:[
 <p><b>Bila hendak menambah:</b> mikrob melawan penyakit akar, seperti <i>Trichoderma</i>, dimasukkan selepas fasa panas, apabila longgokan sudah sejuk hampir suhu udara (pematangan); gaul semasa membalik, kemudian biar matang sekurang-kurangnya 3 minggu. Satu kajian mendapati kulat tahan panas dalam kompos 40–50 °C mengganggu <i>Trichoderma</i>; ia berkesan selepas kompos disimpan 3 minggu pada 25 °C (Chung & Hoitink 1990). Produk untuk mempercepat longgokan berserat dimasukkan semasa membina dan menyiram longgokan, ikut label.</p>
 <p><b>Keselamatan:</b> debu putih kelabu pada longgokan kering kebanyakannya spora. Sesetengah spora aktinomiset menyebabkan penyakit paru-paru alahan (paru-paru petani) jika banyak tersedut (Lacey 1997). Basahkan permukaan dahulu dan pakai topeng debu (jenis N95) semasa membalik atau mengayak kompos kering (laporan kes NIOSH).</p>`],
  ['Lembapan 45–60%',`<p>Lembapan ialah berat <b>basah</b>. Kebanyakan campuran terbaik pada 45–60% (buku Kompos; banyak panduan menyebut 50–60%). Ujian genggam: genggam kuat. Satu dua titis = tepat; tiada air dan berderai = terlalu kering; air mengalir = terlalu basah, tiada udara dan berbau.</p><p><b>Perangkap bahan perang basah:</b> kulit durian ialah bahan perang (C:N ~50) tetapi ~85% air. Jika dilonggok segar, terlalu basah. Cincang dan jemur, atau campur bahan perang kering seperti sekam padi atau habuk kayu. Kajian Thailand (kulit durian + kulit limau 1:1) bermula pada lembapan 78–85% dan tidak panas (~41 °C).</p>`],
- ['Tidak semua karbon sama laju',`<p>Habuk kayu, EFB dan kulit durian tinggi lignin. Karbonnya keras dan lambat dimakan mikrob, jadi boleh bermula dengan C:N lebih tinggi sedikit (Cornell). <b>Mencincang atau memampat</b> mempercepat; kebanyakan kilang di Malaysia mencincang EFB dahulu.</p><p><b>Urutan penguraian</b> (buku Kompos): gula dan kanji &gt; hemiselulosa &gt; selulosa = kitin &gt; lignin. Jadi buah dan sayur paling cepat reput, manakala daun kering dan bahan berkayu paling lambat.</p>`],
+ ['Tidak semua karbon sama laju',`<p>Habuk kayu, EFB dan kulit durian tinggi lignin. Karbonnya keras dan lambat dimakan mikrob, jadi boleh bermula dengan C:N lebih tinggi sedikit (Cornell). <b>Mencincang atau memampat</b> mempercepat; kebanyakan kilang di Malaysia mencincang EFB dahulu.</p>`],
  ['Sungkupan dan dusun',`<p>Sungkupan segar tinggi karbon (EFB, habuk kayu, jerami) meminjam N di tempat ia menyentuh tanah. Jika dibenam, lebih banyak dipinjam; di permukaan, kurang dan lebih perlahan. Bahan organik tanah sendiri ~10:1.</p><p>Amalan: biar di permukaan, kosongkan sekeliling pangkal batang, teruskan baja biasa, tambah N hanya jika pokok muda menguning. Atau kompos dahulu. Tab Sungkupan menganggar N maksimum yang dipinjam.</p>`],
 ['Tanaman penutup kekacang (Pueraria, Centrosema, Calopogonium)',`<p>Kekacang penutup di ladang sawit dan getah mengikat nitrogen dari udara. Daunnya mengandungi kira-kira 2–4% N (Pueraria 2.35% di Selangor dan 3.01% di Serdang; Centrosema 2.4–2.7%; Calopogonium 2.6–3.8%), jadi C:N rendah dan ia <b>membebaskan N</b> semasa reput.</p>
 <ul><li>Centrosema mengikat kira-kira 49–109 kg N seekar setahun; Pueraria kira-kira 61 kg seekar di ladang sawit muda Malaysia (PROSEA; Lehmann et al.).</li>
