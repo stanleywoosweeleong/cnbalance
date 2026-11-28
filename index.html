@@ -727,76 +727,23 @@ Object.assign(T.ms,{
   if(d&&d.note)d.note[l]+=a.durian});
 })();
 
-/* Jadual 4.1 of the Kompos book: [zh,en,ms, book C:N, calculator material id] */
-const BOOK_CN=[
- ['木屑和木片','Sawdust and wood chips','Habuk dan serpihan kayu','100–250','sawdust'],
- ['谷壳','Rice husk','Sekam padi','83–109','husk'],
- ['稻草','Rice straw','Jerami padi','72–82','straw'],
- ['油棕空果串（EFB）','Empty fruit bunch (EFB)','Tandan kosong sawit (EFB)','58–78','efb'],
- ['甘蔗渣','Sugarcane bagasse','Hampas tebu','50–78','bagasse'],
- ['玉米芯','Corn cob','Tongkol jagung','30','corncob'],
- ['干叶','Dry leaves','Daun kering','20–40','leaves'],
- ['黄梨皮','Pineapple peel','Nanas (sisa kulit)','20–27','pinewaste'],
- ['绵羊粪','Sheep manure','Tinja bebiri','20','sheep'],
- ['牛粪','Cattle manure','Tinja lembu','10–18','cattle'],
- ['菜渣','Vegetable waste','Sisa sayuran','10–15','veg'],
- ['割下的草','Grass clippings','Potongan rumput','14','grass'],
- ['黄梨植株残渣','Pineapple plant residue','Nanas (sisa pokok)','13','pineplant'],
- ['鸡粪（含垫料）','Chicken manure (with bedding)','Tinja ayam (bedding)','13','broiler'],
- ['油棕叶柄','Oil palm fronds','Pelepah kelapa sawit','12','frond'],
- ['油棕厂污泥','Palm oil mill sludge','Enap cemar kelapa sawit','12','pome'],
- ['山羊粪','Goat manure','Tinja kambing','10','goat'],
- ['纯鸡粪','Chicken manure (pure)','Tinja ayam (tulen)','10','layer'],
- ['榴莲壳','Durian husk','Kulit durian','8','durian']
+/* Kill conditions in compost: Noble et al. 2009 (plants), Deportes et al. 1995 via Sunar et al. 2009 (Salmonella, E. coli) */
+const PATH=[
+ [['沙门氏菌、大肠杆菌','<i>Salmonella</i>, <i>E. coli</i>','<i>Salmonella</i>, <i>E. coli</i>'],'55',['1','h']],
+ [['植物细菌病害（所有研究过的）','Bacterial plant diseases (all those studied)','Penyakit bakteria tumbuhan (semua yang dikaji)'],'60',['1','h']],
+ [['立枯丝核菌 <i>Rhizoctonia solani</i>','<i>Rhizoctonia solani</i>','<i>Rhizoctonia solani</i>'],'50',['1','d']],
+ [['腐霉菌 <i>Pythium ultimum</i>','<i>Pythium ultimum</i>','<i>Pythium ultimum</i>'],'52',['7','d']],
+ [['镰刀菌 <i>Fusarium oxysporum</i>','<i>Fusarium oxysporum</i>','<i>Fusarium oxysporum</i>'],'52',['7','d']],
+ [['疫霉菌 <i>Phytophthora nicotianae</i>','<i>Phytophthora nicotianae</i>','<i>Phytophthora nicotianae</i>'],'52–58',['7','d']],
+ [['疫霉菌 <i>Phytophthora ramorum</i>','<i>Phytophthora ramorum</i>','<i>Phytophthora ramorum</i>'],'55',['14','d']],
+ [['根肿病 <i>Plasmodiophora brassicae</i>（湿的堆肥）','Clubroot, <i>Plasmodiophora brassicae</i> (moist compost)','Akar belantan, <i>Plasmodiophora brassicae</i> (kompos lembap)'],'60',['1','d']],
+ [['线虫和害虫（所有研究过的）','Nematodes and insect pests (all those studied)','Nematod dan serangga perosak (semua yang dikaji)'],'50',['7','d']],
+ [['烟草花叶病毒','Tobacco mosaic virus','Virus mozek tembakau'],'80',['7','d']]
 ];
-/* Jadual 2.1 of the Kompos book: [group, organism, °C, [amount, unit]] */
-const BOOK_PATH=[
- ['a','<i>Salmonella</i> spp.','55',['1','h']],['a','<i>Salmonella</i> spp.','65',['15–20','min']],
- ['a','<i>Escherichia coli</i>','55',['1','h']],['a','<i>Escherichia coli</i>','65',['15–20','min']],
- ['a','<i>Brucella abortus</i>','55',['1','h']],['a','<i>Brucella abortus</i>','65',['3','min']],
- ['a','ROUND','55',['3','d']],
- ['a','<i>Mycobacterium</i> sp.','65',['14','d']],
- ['p','<i>Meloidogyne incognita</i> NEMA','50',['15','d']],
- ['p','VIRUS','68',['6','d']],
- ['p','<i>Ralstonia solanacearum</i>','52',['1','h']],
- ['p','<i>Botrytis cinerea</i>','70',['7','d']],
- ['p','<i>Rhizoctonia solani</i>','70',['7','d']],
- ['p','<i>Sclerotinia sclerotiorum</i>','32–57',['3–12','d']],
- ['p','<i>Colletotrichum</i> sp.','57',['21','d']],
- ['p','<i>Fusarium</i> sp.','40–65',['21','d']],
- ['p','<i>Phytophthora</i> sp.','40–60',['7','d']],
- ['p','<i>Plasmodiophora</i> sp.','54–70',['10–21','d']],
- ['p','<i>Pythium</i> sp.','40–50',['7–77','d']],
- ['p','<i>Pyrenochaeta</i> sp.','55',['21','d']],
- ['p','<i>Rhizoctonia</i> sp.','40–60',['7–77','d']],
- ['p','<i>Verticillium</i> sp.','40–60',['7–21','d']],
- ['p','<i>Clavibacter</i> sp.','35',['7','d']],
- ['p','<i>Erwinia</i> sp.','40',['7','d']],
- ['b','<i>Pseudomonas</i> sp.','35–55',['4','d']],
- ['b','<i>Serratia</i> sp.','>45',['1','d']]
-];
-function bookCnTable(){const l=L(),i={zh:0,en:1,ms:2}[l];
- const h={zh:['材料','书中碳氮比','计算器用的'],en:['Material','Book C:N','Calculator uses'],ms:['Bahan','C:N buku','Kalkulator guna']}[l];
- return `<div class="scroll"><table><thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th></tr></thead><tbody>${BOOK_CN.map(r=>{const m=r[4]&&MATS.find(x=>x.id===r[4]);
-  return `<tr><td>${r[i]}</td><td>${r[3]}</td><td>${m?f(m.cn,1):'–'}</td></tr>`}).join('')}</tbody></table></div>`}
-function bookPathTable(){const l=L();
+function pathTable(){const l=L(),i={zh:0,en:1,ms:2}[l];
  const h={zh:['病原','温度 °C','所需时间'],en:['Organism','°C','Time needed'],ms:['Organisma','°C','Tempoh']}[l];
- const g={zh:{a:'人和牲畜的病原',p:'植物病害',b:'人、牲畜和植物'},en:{a:'Human and livestock germs',p:'Plant diseases',b:'Humans, livestock and plants'},ms:{a:'Kuman manusia dan ternakan',p:'Penyakit tumbuhan',b:'Manusia, ternakan dan tumbuhan'}}[l];
- const u={zh:{h:' 小时',min:' 分钟',d:' 天'},en:{h:' h',min:' min',d:' days'},ms:{h:' jam',min:' minit',d:' hari'}}[l];
- const nm_={zh:{ROUND:'蛔虫卵',NEMA:'（根结线虫的卵和幼虫）',VIRUS:'植物病毒（黄瓜绿斑驳花叶病毒、辣椒轻斑驳病毒、烟草花叶病毒、烟草脆裂病毒）'},
-  en:{ROUND:'Roundworm eggs',NEMA:'(root-knot nematode eggs and juveniles)',VIRUS:'Plant viruses (cucumber green mottle mosaic, pepper mild mottle, tobacco mosaic, tobacco rattle)'},
-  ms:{ROUND:'Telur cacing gelang',NEMA:'(telur dan juvana nematod puru akar)',VIRUS:'Virus tumbuhan (cucumber green mottle mosaic, pepper mild mottle, tobacco mosaic, tobacco rattle)'}}[l];
- let last='',s='';
- BOOK_PATH.forEach(r=>{if(r[0]!==last){last=r[0];s+=`<tr><th colspan="3" style="text-align:left">${g[r[0]]}</th></tr>`}
-  s+=`<tr><td>${r[1].replace(/ROUND|NEMA|VIRUS/,k=>nm_[k])}</td><td>${r[2]}</td><td>${r[3][0]}${u[r[3][1]]}</td></tr>`});
- return `<div class="scroll"><table><thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th></tr></thead><tbody>${s}</tbody></table></div>`}
-function bookEcTable(){const l=L();
- const h={zh:['EC 值','怎么用'],en:['EC value','How to use it'],ms:['Nilai EC','Cara guna']}[l];
- const rows={
-  zh:[['0–0.75（很低）','可以当种植介质，但要另外补充养分。'],['0.75–2.0（偏低）','可以直接用在小植物和幼苗上。'],['2.0–3.5（中等）','可用来移栽盆栽和需肥多的成年树。娇嫩的植物要掺 25–50% 的泥土。'],['3.5–5.0（偏高）','可给生长中的树做表面追肥；也可以按 2:1 到 5:1 的比例混进泥土。'],['5.0–10.0（高）','可用来改良土壤，但要和原有泥土混合：比较敏感的树按 4:1 到 10:1。'],['&gt;10.0（很高）','只能少量用在不怕盐分的种植区。']],
-  en:[['0–0.75 (very low)','Can be used as a growing medium, but needs added nutrients.'],['0.75–2.0 (fairly low)','Can be used directly on small plants and seedlings.'],['2.0–3.5 (medium)','For transplanting potted plants and mature trees that need a lot of nutrients. For tender plants, mix in 25–50% soil.'],['3.5–5.0 (fairly high)','For top-dressing growing trees; can also be mixed into soil at 2:1 to 5:1.'],['5.0–10.0 (high)','As a soil amendment, mixed with the existing soil: 4:1 to 10:1 for more sensitive trees.'],['&gt;10.0 (very high)','Only a little, and only where the planting is not sensitive to salts.']],
-  ms:[['0–0.75 (sangat rendah)','Boleh diguna sebagai medium tanaman, tetapi perlu tambahan nutrien.'],['0.75–2.0 (sederhana rendah)','Sesuai diguna terus untuk tumbuhan kecil dan anak benih.'],['2.0–3.5 (sederhana)','Untuk memindahkan tumbuhan pasu dan pokok matang yang perlu nutrien tinggi. Bagi pokok yang lembut, campur 25–50% tanah.'],['3.5–5.0 (sederhana tinggi)','Untuk <i>top-dressing</i> pokok yang sedang membesar; boleh juga dicampur ke dalam tanah pada kadar 2:1 hingga 5:1.'],['5.0–10.0 (tinggi)','Untuk pengubahan tanah, dicampur dengan tanah sedia ada: 4:1 hingga 10:1 untuk pokok yang lebih sensitif.'],['&gt;10.0 (sangat tinggi)','Sedikit sahaja, di kawasan penanaman yang tidak sensitif kepada garam terlarut.']]}[l];
- return `<ul>${rows.map(r=>`<li><b>${r[0]}:</b> ${r[1]}</li>`).join('')}</ul>`}
+ const u={zh:{h:' 小时',d:' 天'},en:{h:' h',d:' days'},ms:{h:' jam',d:' hari'}}[l];
+ return `<div class="scroll"><table><thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th></tr></thead><tbody>${PATH.map(r=>`<tr><td>${r[0][i]}</td><td>${r[1]}</td><td>${r[2][0]}${r[2][1]==='d'&&r[2][0]==='1'&&l==='en'?' day':u[r[2][1]]}</td></tr>`).join('')}</tbody></table></div>`}
 
 const BOOK_=()=>({
 zh:[
@@ -813,13 +760,13 @@ zh:[
 <li><b>堆肥机：</b>马来西亚有卖，容量从 2–3 公斤到 500 公斤，大多用来处理厨余并加微生物；有的 1–2 天完成，有的要两个星期。多数机器出来的堆肥不能马上用：装袋放在有遮盖的地方，稳定两个星期到一个月。</li></ul>
 <p><b>密闭容器的限制：</b>整个过程温度都超不过 50 °C（小桶最高约 45 °C），有些病菌和种子杀不死。所以不要放牲畜粪便、有病的植物和结了籽的杂草。做好后只取出约三分之一，其余留在桶里当下一批的菌种。取出来的要再放到真正腐熟才用；还在活动的堆肥会伤根，甚至让植物死掉。</p>
 <p><b>怎么选：</b>看地点、手头有什么材料、会不会扰民（在城镇或附近，气味、灰尘、噪音都要考虑），而且不能污染地下水。自家或社区用，简单便宜的方法就够；商业生产才需要大机器、稳定而均匀的原料，以及专用菌种来保证品质一致。</p>`],
-['《Kompos》一书的本地碳氮比表',`<p>《Kompos》一书（Tosiah Sadi 著，MARDI 2018）的表 4.1（Muhammad Hariz 等 2013）列出本地材料的碳氮比。计算器里有同一种材料的，旁边列出计算器用的数值。有差别是正常的：每一批都不同，可以的话化验您自己的。油棕叶柄、玉米芯这几样的实测值比书里高很多，计算器用的是实测值。</p>${bookCnTable()}
-<p><b>榴莲壳：</b>书里列 8:1，计算器用实测的 49.9（含氮 0.74%）。两个数值会得出相反的建议，所以本软件保留实测值。如果您的榴莲壳堆有氨味而不是发不热，就把它当富氮材料，加褐料。</p>
-<p><b>没有秤时的经验做法：</b>干叶和牲畜粪便按重量 1:1 混合，碳氮比大约 25–30:1，例如 100 公斤干叶配 100 公斤粪。按体积算大约是 3 份干叶配 1 份粪，因为干叶比较轻。</p>`],
-['杀死病菌和植物病害要多热、多久',`<p>《Kompos》一书的表 2.1：堆肥过程中消灭各种病原所需的温度和时间。这就是高温期重要的原因，也是为什么翻堆时要把每一部分都翻进中心。</p>${bookPathTable()}
-<p><b>榴莲园要注意：</b>疫霉菌（<i>Phytophthora</i>）要 40–60 °C 保持 7 天，镰刀菌（<i>Fusarium</i>）要 40–65 °C 保持 21 天。小桶温度不够，有病的枝叶放进去并不安全。</p>
-<p><b>根结线虫有两个数字：</b>这本书是 50 °C 15 天（Wang 和 McSorley 2008）；法国 ANSES 是 50 °C 30 分钟。一个是在堆肥里测的，一个是直接加热测的。以时间长的为准：55 °C 以上保持 15 天的高温期两个都满足。</p>`],
-['堆肥品质：酸碱度、盐分（EC）、氮、重金属',`<p>马来西亚目前还没有固定的堆肥品质标准（《Kompos》一书）。“堆”页的检查不需要化验；下面这些需要仪器或送化验。</p>
+['杀死病菌和植物病害要多热、多久',`<p>已发表的试验：堆肥要多热、保持多久，才能消灭各种病原。这就是高温期重要的原因，也是为什么翻堆时要把每一部分都翻进中心。</p>${pathTable()}
+<p>来源：植物病害和害虫取自 Noble 等（2009）的综述；沙门氏菌和大肠杆菌取自 Déportes 等（1995），转引自 Sunar 等（2009）。多数是恒温下的小型试验，而且堆肥干的时候病原更耐热，所以堆要保持湿润，并留些余量。</p>
+<p><b>“堆”页采用的规则</b>除了病毒以外都能满足：翻堆法 55 °C 以上保持 15 天、至少翻 5 次；密闭或强制通风的系统 3 天（美国环保署 40 CFR 503；加拿大 CCME 堆肥指南）。</p>
+<p><b>榴莲园要注意：</b>疫霉菌（<i>Phytophthora</i>）在堆肥里要 52–58 °C 保持 7 天。小桶温度不够，有病的枝叶放进去并不安全。</p>
+<p><b>根结线虫：</b>50 °C 保持 7 天消灭了所有研究过的线虫和害虫（Noble 等 2009）；法国 ANSES 用直接加热测得 50 °C 30 分钟。以时间长的为准。</p>
+<p><b>例外：</b>烟草花叶病毒在 60 °C 下 35 天还活着，要 80 °C 保持 7 天才能消灭。染了病毒病的植物不要放进堆里。</p>`],
+['堆肥品质：酸碱度、盐分（EC）、氮、重金属',`<p>“堆”页的检查不需要化验；下面这些需要仪器或送化验。马来西亚的有机肥标准 MS 1517:2012（转引自 Lim 等 2017）要求：氮至少 1.5%，碳氮比不超过 25，有机质至少 50%，含水不超过 30%。</p>
 <ul><li><b>酸碱度 pH 6.0–8.0：</b>熟堆肥应是中性或微碱性。堆肥初期因为产生有机酸会微酸，降温后转为微碱。</li>
 <li><b>含水 40–50%：</b>熟堆肥太干或太湿，有益微生物都会死。</li>
 <li><b>全氮 0.5–2.5%：</b>包括有机氮、铵态氮和硝态氮。植物吸收硝态氮比铵态氮容易。</li>
@@ -827,8 +774,12 @@ zh:[
 <li><b>体积缩小 20–50%：</b>缩得很少，表示可能还没堆好。</li>
 <li><b>全碳：</b>主要是有机碳。土壤微生物继续利用它，最后变成腐殖质；腐殖质决定土壤的肥力、结构和保水力。</li></ul>
 <p><b>腐熟期发生什么：</b>部分碳缩合、聚合，形成腐殖酸和黄腐酸。它们能刺激植物生长，并抓住矿物质供植物再利用。</p>
-<p><b>盐分（EC，电导率）：</b>量的是堆肥里的可溶性盐，包括钾、镁、钙、硝酸盐和铵；太高会伤植物。书中的用法指引（书上印的单位是 µS/cm；这种大小的数值通常是 mS/cm，请和您的仪器核对）：</p>${bookEcTable()}
-<p><b>重金属：</b>用厨余做的堆肥通常偏高一些。书中举加拿大的上限为例：砷 &lt;13、汞 &lt;0.8、铅 &lt;150、镉 &lt;3、铜 &lt;400 毫克/公斤。</p>`],
+<p><b>盐分（EC，电导率）：</b>量的是堆肥里的可溶性盐，包括钾、镁、钙、硝酸盐和铵；太高会伤植物，幼苗和刚移栽的最先受害。</p>
+<ul><li>堆肥本身用饱和浸提法量，通常是 1–10 mS/cm（缅因大学）；美国一份规范样本把 10 定为上限。</li>
+<li>要看的是和泥土或介质混合之后的数值：保持在 4 以下（缅因大学）。大多数观赏植物能耐约 2.5；种子、幼苗和怕盐的植物大约只有一半，约 1.25（美国堆肥协会；美国环保署）。</li>
+<li>所以盐分高的堆肥要少用、多掺泥土，不要用在幼苗上。</li>
+<li>量法不同，数字就不同：1:5（堆肥比水）的读数比饱和浸提法低 2–5 倍（俄勒冈州立大学）。要问化验所用的是哪一种。</li></ul>
+<p><b>重金属：</b>加拿大较严格一级（CCME A 类）的上限，按干重毫克/公斤：砷 13、镉 3、铜 400、铅 150、汞 0.8、锌 700。马来西亚 MS 1517:2012（转引自 Lim 等 2017）：砷 50、镉 5、铅 300、汞 2、铬 200、镍 150。</p>`],
 ['没熟的堆肥有什么害处，熟堆肥有什么好处',`<p>没有走完全部阶段的材料不算堆肥（《Kompos》一书）。用了会有这些风险：</p>
 <ul><li><b>毒害植物：</b>没熟的材料里氮多是铵；又热又湿时变成氨，伤植物而且发臭。里面还有不稳定的有机酸，对种子和植物有毒。</li>
 <li><b>土壤缺氮：</b>碳还远多于氮时，微生物会继续抢土里的氮，土壤氮突然下降。</li>
@@ -879,13 +830,13 @@ en:[
 <li><b>Compost machines:</b> sold in Malaysia from 2–3 kg up to 500 kg, mostly for food waste and with added microbes; some finish in 1–2 days, others take up to two weeks. Most machine output is not ready to use: keep it in sacks under cover for two weeks to a month to stabilise.</li></ul>
 <p><b>The limit of closed containers:</b> they never pass 50 °C (a small bin peaks at about 45 °C), so some germs and seeds survive. Leave out livestock manure, diseased plants and weeds that have set seed. When a batch is done, take out only about a third and leave the rest as the starter for the next batch. Let what you take out rest until it is truly mature; compost that is still active can damage roots and kill plants.</p>
 <p><b>Choosing a method:</b> go by the site, the material you can get, and the nuisance it may cause (smell, dust and noise matter in or near a town), and make sure it cannot pollute groundwater. For home or community use, a simple, cheap method is enough; commercial production needs bigger machines, a steady supply of uniform material, and selected inoculants to keep quality consistent.</p>`],
-['The Kompos book\'s local C:N table',`<p>Table 4.1 of the Kompos book (Tosiah Sadi, MARDI 2018; data from Muhammad Hariz et al. 2013) lists C:N for local materials. Where the calculator has the same material, its value is shown alongside. Differences are normal: every batch varies, so test your own if you can. For a few, such as palm fronds and corn cobs, measured values are far higher than the book's; the calculator uses the measured ones.</p>${bookCnTable()}
-<p><b>Durian husk:</b> the book lists 8:1; the calculator uses a measured 49.9 (0.74% N). The two would give opposite advice, so this app keeps the measured value. If your husk pile smells of ammonia instead of staying cool, treat it as nitrogen-rich and add browns.</p>
-<p><b>Rule of thumb without a scale:</b> dry leaves and livestock manure at 1:1 by weight give about 25–30:1, for example 100 kg of leaves with 100 kg of manure. By volume that is about 3 parts leaves to 1 part manure, because leaves are lighter.</p>`],
-['Heat and time needed to kill germs and plant diseases',`<p>Table 2.1 of the Kompos book: the temperature and time that destroyed each organism during composting. This is why the hot stage matters, and why every part of the pile has to be turned into the centre.</p>${bookPathTable()}
-<p><b>For durian orchards:</b> <i>Phytophthora</i> needs 40–60 °C for 7 days and <i>Fusarium</i> 40–65 °C for 21 days. A small bin does not get hot enough to make diseased material safe.</p>
-<p><b>Two figures for root-knot nematode:</b> this book gives 50 °C for 15 days (Wang and McSorley 2008); France's ANSES gives 50 °C for 30 minutes. One was measured in compost, the other by direct heating. Go by the longer one: a hot stage of 15 days at 55 °C or more satisfies both.</p>`],
-['Compost quality: pH, salts (EC), nitrogen, heavy metals',`<p>Malaysia has no fixed quality standard for compost yet (the Kompos book). The checks in the Pile tab need no lab; the ones below need a meter or a lab test.</p>
+['Heat and time needed to kill germs and plant diseases',`<p>Published tests of how hot compost must be, and for how long, to destroy each organism. This is why the hot stage matters, and why every part of the pile has to be turned into the centre.</p>${pathTable()}
+<p>Sources: plant diseases and pests from the review by Noble et al. (2009); <i>Salmonella</i> and <i>E. coli</i> from Déportes et al. (1995), as quoted by Sunar et al. (2009). Most are small tests at a steady temperature, and organisms resist heat better in dry compost, so keep the pile moist and allow a margin.</p>
+<p><b>The rule the Pile tab follows</b> meets all of these except the virus: 55 °C or more for 15 days with at least 5 turnings in a turned pile, or 3 days in a closed or forced-air system (US EPA 40 CFR 503; Canada's CCME compost guidelines).</p>
+<p><b>For durian orchards:</b> <i>Phytophthora</i> needed 52–58 °C for 7 days in compost. A small bin does not get hot enough to make diseased material safe.</p>
+<p><b>Root-knot nematode:</b> 50 °C for 7 days destroyed every nematode and insect pest studied (Noble et al. 2009); France's ANSES measured 50 °C for 30 minutes by direct heating. Go by the longer one.</p>
+<p><b>The exception:</b> tobacco mosaic virus survived 60 °C for 35 days and needed 80 °C for 7 days. Keep virus-infected plants out of the compost.</p>`],
+['Compost quality: pH, salts (EC), nitrogen, heavy metals',`<p>The checks in the Pile tab need no lab; the ones below need a meter or a lab test. Malaysia's organic fertiliser standard MS 1517:2012, as quoted by Lim et al. (2017), asks for nitrogen of at least 1.5%, C:N of 25 or less, organic matter of at least 50% and moisture of 30% or less.</p>
 <ul><li><b>pH 6.0–8.0:</b> finished compost should be neutral or slightly alkaline. Early in composting it turns slightly acidic from organic acids, then slightly alkaline as it cools.</li>
 <li><b>Moisture 40–50%:</b> if finished compost is too dry or too wet, its useful microbes die.</li>
 <li><b>Total nitrogen 0.5–2.5%:</b> organic N plus ammonium plus nitrate. Plants take up nitrate more easily than ammonium.</li>
@@ -893,8 +844,12 @@ en:[
 <li><b>Volume shrinks by 20–50%:</b> little shrinkage suggests it is still composting.</li>
 <li><b>Total carbon:</b> mostly organic carbon. Soil microbes keep feeding on it until it becomes humus, which sets the soil's fertility, structure and ability to hold water.</li></ul>
 <p><b>What happens during curing:</b> part of the carbon condenses and polymerises into humic and fulvic acids. These stimulate plant growth and hold minerals so plants can use them again.</p>
-<p><b>Salts (EC, electrical conductivity):</b> a measure of the dissolved salts in compost, including potassium, magnesium, calcium, nitrate and ammonium; too much harms plants. The book's guide to use (it prints the unit as µS/cm; numbers of this size are normally mS/cm, so check against your meter):</p>${bookEcTable()}
-<p><b>Heavy metals:</b> usually somewhat higher in compost made from food waste. The book quotes Canada's limits as an example: arsenic &lt;13, mercury &lt;0.8, lead &lt;150, cadmium &lt;3 and copper &lt;400 mg/kg.</p>`],
+<p><b>Salts (EC, electrical conductivity):</b> a measure of the dissolved salts in compost, including potassium, magnesium, calcium, nitrate and ammonium; too much harms plants, seedlings and transplants first.</p>
+<ul><li>Compost itself typically reads 1–10 mS/cm by the saturated paste method (University of Maine); a US model specification sets 10 as the maximum.</li>
+<li>What matters is the reading after blending with soil or potting media: keep it below 4 (University of Maine). Most ornamental plants tolerate about 2.5; seeds, young seedlings and salt-sensitive plants about half that, roughly 1.25 (US Composting Council; US EPA).</li>
+<li>So with salty compost, use less, blend it with more soil, and keep it away from seedlings.</li>
+<li>The method changes the number: a 1:5 compost-to-water reading is 2–5 times lower than a saturated paste reading (Oregon State University). Ask the lab which one it used.</li></ul>
+<p><b>Heavy metals:</b> Canada's limits for its stricter grade (CCME Category A), in mg/kg dry weight: arsenic 13, cadmium 3, copper 400, lead 150, mercury 0.8, zinc 700. Malaysia's MS 1517:2012, as quoted by Lim et al. (2017): arsenic 50, cadmium 5, lead 300, mercury 2, chromium 200, nickel 150.</p>`],
 ['What unfinished compost does, and what finished compost gives',`<p>Material that has not gone through every stage is not compost (the Kompos book). Using it carries these risks:</p>
 <ul><li><b>It poisons plants.</b> The nitrogen in unfinished material is mostly ammonium; in hot, wet conditions it turns to ammonia, which harms plants and stinks. It also holds unstable organic acids that are toxic to seeds and plants.</li>
 <li><b>It leaves the soil short of nitrogen.</b> While carbon still far outweighs nitrogen, the microbes keep taking nitrogen from the soil, and soil nitrogen drops suddenly.</li>
@@ -932,7 +887,7 @@ en:[
 <p>Besides carbon and nitrogen, the microbes also need phosphorus, potassium and trace elements.</p>`]
 ],
 ms:[
-['Kaedah lain: kotak, <i>windrow</i>, tong, <i>tumbler</i>, Takakura, cacing',`<p>Tab Longgokan mengikut kaedah longgokan yang dibalik. Buku Kompos menerangkan kaedah lain ini:</p>
+['Kaedah lain: kotak, windrow, tong, tumbler, Takakura, cacing',`<p>Tab Longgokan mengikut kaedah longgokan yang dibalik. Buku Kompos menerangkan kaedah lain ini:</p>
 <ul><li><b>Timbunan statik:</b> paling mudah, tetapi lembapan sukar dikawal. Kotak papan atau <i>wire mesh</i> kira-kira 1 × 1 × 1 m sesuai. Timbunan terlalu besar akan kekurangan udara di tengah; campurkan bahan bersaiz 2.5–5 cm untuk ruang udara dan longgarkan dengan penyodok mata tiga. Di kawasan terbuka, tutup dengan kanvas atau beri bumbung: matahari mengeringkannya dan hujan membasahkannya.</li>
 <li><b><i>Windrow</i>:</b> timbunan memanjang setinggi 0.9–1.8 m, dibalik dengan traktor, <i>bucket loader</i> atau <i>windrow turner</i>. Membalik mencampur semula bahan dan melepaskan haba, lembapan serta gas yang terperangkap.</li>
 <li><b>Pengudaraan pasif:</b> paip berlubang diletakkan di bawah timbunan supaya udara mengalir melaluinya. Gaul bahan dahulu sebelum diletakkan di atas paip, dan tutup timbunan supaya mencapai fasa panas.</li>
@@ -945,13 +900,13 @@ ms:[
 <li><b>Mesin kompos:</b> dijual di Malaysia dari 2–3 kg hingga 500 kg, kebanyakannya untuk sisa makanan dengan tambahan mikrob; ada yang siap dalam 1–2 hari, ada yang mengambil sehingga dua minggu. Kebanyakan hasil mesin belum boleh diguna terus: simpan dalam guni di tempat terlindung selama dua minggu hingga sebulan supaya stabil.</li></ul>
 <p><b>Had bekas tertutup:</b> suhunya tidak pernah melebihi 50 °C (tong kecil hanya ~45 °C), jadi sesetengah kuman dan biji benih tidak musnah. Elakkan tinja ternakan, tanaman berpenyakit dan rumpai yang sudah berbiji. Apabila siap, keluarkan kira-kira satu pertiga sahaja dan tinggalkan selebihnya sebagai inokulan untuk kelompok baru. Biarkan kompos yang dikeluarkan sehingga benar-benar matang; kompos yang masih aktif boleh merosakkan akar dan mematikan tanaman.</p>
 <p><b>Memilih kaedah:</b> ikut lokasi, bahan yang mudah didapati dan gangguan yang mungkin timbul (bau, habuk dan bunyi penting di dalam atau berhampiran bandar), dan pastikan air bawah tanah tidak tercemar. Untuk kegunaan sendiri atau komuniti, kaedah mudah dan murah sudah memadai; pengeluaran komersial memerlukan mesin lebih besar, bekalan bahan yang berterusan dan seragam, serta inokulan terpilih supaya kualiti kekal.</p>`],
-['Jadual C:N tempatan buku Kompos',`<p>Jadual 4.1 buku Kompos (Tosiah Sadi, MARDI 2018; data daripada Muhammad Hariz et al. 2013) menyenaraikan C:N bahan tempatan. Jika kalkulator mempunyai bahan yang sama, nilainya ditunjukkan di sebelah. Perbezaan itu biasa: setiap kelompok berbeza, jadi uji bahan anda jika boleh. Bagi beberapa bahan seperti pelepah sawit dan tongkol jagung, nilai diukur jauh lebih tinggi daripada buku; kalkulator menggunakan nilai diukur.</p>${bookCnTable()}
-<p><b>Kulit durian:</b> buku menyenaraikan 8:1; kalkulator menggunakan nilai diukur 49.9 (N 0.74%). Kedua-duanya memberi nasihat bertentangan, jadi aplikasi ini mengekalkan nilai diukur. Jika longgokan kulit durian anda berbau ammonia dan bukannya tidak panas, anggap ia kaya nitrogen dan tambah bahan perang.</p>
-<p><b>Petua tanpa penimbang:</b> daun kering dan tinja ternakan 1:1 mengikut berat memberi kira-kira 25–30:1, contohnya 100 kg daun dengan 100 kg tinja. Mengikut isi padu itu kira-kira 3 bahagian daun kepada 1 bahagian tinja, kerana daun lebih ringan.</p>`],
-['Suhu dan tempoh untuk memusnahkan kuman dan penyakit tumbuhan',`<p>Jadual 2.1 buku Kompos: suhu dan tempoh yang memusnahkan setiap organisma semasa pengomposan. Inilah sebabnya fasa panas penting, dan sebabnya setiap bahagian longgokan mesti dibalikkan ke tengah.</p>${bookPathTable()}
-<p><b>Untuk dusun durian:</b> <i>Phytophthora</i> perlu 40–60 °C selama 7 hari dan <i>Fusarium</i> 40–65 °C selama 21 hari. Tong kecil tidak cukup panas untuk menjadikan bahan berpenyakit selamat.</p>
-<p><b>Dua angka untuk nematod puru akar:</b> buku ini memberi 50 °C selama 15 hari (Wang dan McSorley 2008); ANSES Perancis memberi 50 °C selama 30 minit. Satu diukur dalam kompos, satu lagi dengan pemanasan terus. Ikut yang lebih lama: fasa panas 15 hari pada 55 °C atau lebih memenuhi kedua-duanya.</p>`],
-['Kualiti kompos: pH, garam (EC), nitrogen, logam berat',`<p>Malaysia belum ada piawaian tetap untuk kualiti kompos (buku Kompos). Semakan di tab Longgokan tidak perlu makmal; yang di bawah perlu meter atau ujian makmal.</p>
+['Suhu dan tempoh untuk memusnahkan kuman dan penyakit tumbuhan',`<p>Ujian yang diterbitkan: berapa panas kompos dan berapa lama untuk memusnahkan setiap organisma. Inilah sebabnya fasa panas penting, dan sebabnya setiap bahagian longgokan mesti dibalikkan ke tengah.</p>${pathTable()}
+<p>Sumber: penyakit dan perosak tumbuhan daripada ulasan Noble et al. (2009); <i>Salmonella</i> dan <i>E. coli</i> daripada Déportes et al. (1995), dipetik oleh Sunar et al. (2009). Kebanyakannya ujian kecil pada suhu tetap, dan organisma lebih tahan panas dalam kompos kering, jadi pastikan longgokan lembap dan beri sedikit lebihan.</p>
+<p><b>Peraturan yang diikut tab Longgokan</b> memenuhi semua ini kecuali virus: 55 °C atau lebih selama 15 hari dengan sekurang-kurangnya 5 balikan untuk longgokan yang dibalik, atau 3 hari untuk sistem tertutup atau berudara paksa (US EPA 40 CFR 503; garis panduan kompos CCME Kanada).</p>
+<p><b>Untuk dusun durian:</b> <i>Phytophthora</i> memerlukan 52–58 °C selama 7 hari dalam kompos. Tong kecil tidak cukup panas untuk menjadikan bahan berpenyakit selamat.</p>
+<p><b>Nematod puru akar:</b> 50 °C selama 7 hari memusnahkan semua nematod dan serangga perosak yang dikaji (Noble et al. 2009); ANSES Perancis mengukur 50 °C selama 30 minit dengan pemanasan terus. Ikut yang lebih lama.</p>
+<p><b>Pengecualian:</b> virus mozek tembakau masih hidup pada 60 °C selama 35 hari dan memerlukan 80 °C selama 7 hari. Jangan masukkan tanaman berpenyakit virus ke dalam kompos.</p>`],
+['Kualiti kompos: pH, garam (EC), nitrogen, logam berat',`<p>Semakan di tab Longgokan tidak perlu makmal; yang di bawah perlu meter atau ujian makmal. Piawaian baja organik Malaysia MS 1517:2012, seperti dipetik oleh Lim et al. (2017), menetapkan nitrogen sekurang-kurangnya 1.5%, C:N tidak melebihi 25, bahan organik sekurang-kurangnya 50% dan lembapan tidak melebihi 30%.</p>
 <ul><li><b>pH 6.0–8.0:</b> kompos matang sepatutnya neutral atau sedikit beralkali. Pada awal pengomposan ia sedikit berasid kerana asid organik, kemudian sedikit beralkali apabila menyejuk.</li>
 <li><b>Lembapan 40–50%:</b> jika kompos matang terlalu kering atau basah, mikrob bermanfaatnya mati.</li>
 <li><b>Jumlah nitrogen 0.5–2.5%:</b> N organik, ammonium dan nitrat. Tumbuhan menyerap nitrat lebih mudah daripada ammonium.</li>
@@ -959,8 +914,12 @@ ms:[
 <li><b>Isi padu susut 20–50%:</b> susut yang sedikit menunjukkan pengomposan mungkin masih berlaku.</li>
 <li><b>Jumlah karbon:</b> kebanyakannya karbon organik. Mikrob tanah terus menggunakannya sehingga menjadi humus, yang menentukan kesuburan, struktur dan keupayaan tanah menampung air.</li></ul>
 <p><b>Semasa pematangan:</b> sebahagian karbon terkondensasi dan berpolimer menjadi asid humik dan fulvik. Kedua-duanya merangsang pertumbuhan dan mengikat mineral untuk diguna semula oleh tumbuhan.</p>
-<p><b>Garam (EC, kekonduksian elektrik):</b> ukuran garam terlarut dalam kompos, termasuk kalium, magnesium, kalsium, nitrat dan ammonium; terlalu tinggi merosakkan tumbuhan. Panduan penggunaan dalam buku (unit dicetak sebagai µS/cm; nilai sebesar ini biasanya mS/cm, jadi semak dengan meter anda):</p>${bookEcTable()}
-<p><b>Logam berat:</b> biasanya agak tinggi dalam kompos daripada sisa makanan. Buku memetik had Kanada sebagai contoh: arsenik &lt;13, merkuri &lt;0.8, plumbum &lt;150, kadmium &lt;3 dan kuprum &lt;400 mg/kg.</p>`],
+<p><b>Garam (EC, kekonduksian elektrik):</b> ukuran garam terlarut dalam kompos, termasuk kalium, magnesium, kalsium, nitrat dan ammonium; terlalu tinggi merosakkan tumbuhan, anak benih dan pokok baru dipindah dahulu.</p>
+<ul><li>Kompos itu sendiri biasanya 1–10 mS/cm dengan kaedah pes tepu (University of Maine); satu spesifikasi contoh di AS menetapkan 10 sebagai had maksimum.</li>
+<li>Yang penting ialah bacaan selepas dicampur dengan tanah atau medium: kekalkan di bawah 4 (University of Maine). Kebanyakan tanaman hiasan tahan sekitar 2.5; biji benih, anak benih dan tanaman yang sensitif kepada garam kira-kira separuh daripadanya, ~1.25 (US Composting Council; US EPA).</li>
+<li>Jadi untuk kompos bergaram tinggi, guna kurang, campur dengan lebih banyak tanah dan jauhkan daripada anak benih.</li>
+<li>Kaedah mengubah angka: bacaan 1:5 (kompos kepada air) adalah 2–5 kali lebih rendah daripada bacaan pes tepu (Oregon State University). Tanya makmal kaedah yang digunakan.</li></ul>
+<p><b>Logam berat:</b> had Kanada untuk gred yang lebih ketat (CCME Kategori A), dalam mg/kg berat kering: arsenik 13, kadmium 3, kuprum 400, plumbum 150, merkuri 0.8, zink 700. MS 1517:2012 Malaysia, seperti dipetik oleh Lim et al. (2017): arsenik 50, kadmium 5, plumbum 300, merkuri 2, kromium 200, nikel 150.</p>`],
 ['Kesan kompos belum matang, dan faedah kompos matang',`<p>Bahan yang tidak melalui semua fasa bukan kompos (buku Kompos). Menggunakannya membawa risiko ini:</p>
 <ul><li><b>Meracuni tanaman (fitotoksisiti).</b> Nitrogen dalam bahan belum matang kebanyakannya ammonium; dalam keadaan panas dan lembap ia bertukar kepada ammonia yang merosakkan tanaman dan berbau. Ia juga mengandungi asid organik tidak stabil yang toksik kepada biji benih dan tumbuhan.</li>
 <li><b>Tanah kekurangan nitrogen.</b> Selagi karbon jauh melebihi nitrogen, mikrob terus mengambil nitrogen dari tanah, dan nitrogen tanah turun mendadak.</li>
@@ -1580,7 +1539,7 @@ zh:[
 <p><b>榴莲的证据：</b>柬埔寨 Monthong 试验（Var 等 2026），干旱 28 天后：</p>${droughtSVG()}<p>叶片氮下降、叶片碳氮比上升，花多了约一倍，产量增加约 31%（58.5 → 76.4 公斤/棵）。但该试验没有量碳水化合物，只有一个地点、一年，所以只能说两者同时发生，不能证明是碳氮比导致开花。</p>
 <p><b>不是全部：</b>苹果研究发现成花跟树的碳平衡、淀粉没有直接关系，赤霉素等激素信号更重要（Belhassine 等 2019）；多效唑就是阻断赤霉素。干旱太严重反而毁花（Kozai 等 2024）。</p>
 <p><b>默认做法：</b>用<b>施肥时间和水分</b>来调树的碳氮比，不要用高碳覆盖物或半熟堆肥：抽叶期给氮，长出满树叶子（下一次开花的“碳水工厂”）；新叶老熟后停氮、让它轻度干旱；开花到坐果不加富氮新料；堆肥一定要腐熟（碳氮比约 10–20）才施用。</p>`],
- ['鸡粪会带线虫吗？',`<p>很多果农不用鸡粪，怕带来线虫。可以理解，但研究结果大多相反：</p><ul><li><b>鸡不是植物线虫的寄主。</b>根结线虫等要靠植物根才能繁殖，不会在鸡肚子里繁殖。生鸡粪里扭动的小虫，多半是吃细菌的自由生活线虫，不伤根。</li><li><b>鸡粪常被用来压线虫。</b>美国北卡试验：每英亩 4–6 吨禽类垫料减少了根结线虫，棉花增产。</li><li><b>热堆能杀线虫。</b>法国 ANSES 研究：堆肥和厌氧消化在所有测试条件下都很有效；50 °C 30 分钟或 60 °C 3 分钟就能杀死根结线虫和马铃薯孢囊线虫。《Kompos》一书给的数字保守得多：根结线虫的卵和幼虫要 50 °C 15 天。以时间长的为准。</li></ul><p>真正的风险来自<b>没堆熟的生粪</b>（烧根、氨味、苍蝇），或混了别处带病泥土的粪。所以本软件默认<b>不建议鸡粪</b>；牛粪、青草、尿素也能把碳氮比调下来。要用鸡粪，请照下面的条件做。</p>`],
+ ['鸡粪会带线虫吗？',`<p>很多果农不用鸡粪，怕带来线虫。可以理解，但研究结果大多相反：</p><ul><li><b>鸡不是植物线虫的寄主。</b>根结线虫等要靠植物根才能繁殖，不会在鸡肚子里繁殖。生鸡粪里扭动的小虫，多半是吃细菌的自由生活线虫，不伤根。</li><li><b>鸡粪常被用来压线虫。</b>美国北卡试验：每英亩 4–6 吨禽类垫料减少了根结线虫，棉花增产。</li><li><b>热堆能杀线虫。</b>法国 ANSES 研究：堆肥和厌氧消化在所有测试条件下都很有效；50 °C 30 分钟或 60 °C 3 分钟就能杀死根结线虫和马铃薯孢囊线虫。在堆肥试验里，50 °C 保持 7 天消灭了所有研究过的线虫（Noble 等 2009）。以时间长的为准。</li></ul><p>真正的风险来自<b>没堆熟的生粪</b>（烧根、氨味、苍蝇），或混了别处带病泥土的粪。所以本软件默认<b>不建议鸡粪</b>；牛粪、青草、尿素也能把碳氮比调下来。要用鸡粪，请照下面的条件做。</p>`],
 ['安全使用鸡粪的条件',`${chickSVG()}<ol class="chk">
 <li><b>热堆，用温度计量。</b>起堆碳氮比 25–40，含水 50–60%。条形堆：中心保持 55–77 °C 共 15 天，期间至少翻 5 次；密闭或通气堆：3 天（美国有机标准 §205.203）。用长探针温度计插到中心量，不要靠手摸。这个温度远高于杀死线虫所需（50 °C 30 分钟），也能消灭沙门氏菌。</li>
 <li><b>腐熟后才用。</b>翻堆后不再发热、有泥土味没有氨味、碳氮比 ≤20、种子发芽测试正常（≥80%）。半熟的会烧根。</li>
@@ -1628,7 +1587,7 @@ en:[
 <p><b>Durian evidence:</b> a Monthong trial in Cambodia (Var et al. 2026), after a 28-day dry spell:</p>${droughtSVG()}<p>Leaf N fell, leaf C/N rose, flowers roughly doubled and yield rose about 31% (58.5 → 76.4 kg per tree). The trial did not measure carbohydrates and ran at one site for one year, so it shows these happening together; it does not prove C/N caused the flowering.</p>
 <p><b>Not the whole story:</b> in apple, flower induction was not tied to the tree's carbon balance or starch; hormone signals such as gibberellin mattered more (Belhassine et al. 2019). Paclobutrazol works by blocking gibberellin. Severe drought destroys flowers instead (Kozai et al. 2024).</p>
 <p><b>Default:</b> steer the tree's C:N with <b>fertiliser timing and water</b>, not with high-carbon mulch or half-made compost. Give N during leaf flush to build a full canopy (the carbohydrate factory for the next flowering); stop N once leaves harden and allow a mild dry spell; add no fresh N-rich material from flowering to fruit set; apply compost only when finished (C:N about 10–20).</p>`],
- ['Does chicken dung bring nematodes?',`<p>Many growers avoid chicken dung for fear of nematodes. That caution is understandable, but most research points the other way:</p><ul><li><b>Chickens are not hosts of plant-parasitic nematodes.</b> Root-knot and similar nematodes need plant roots to multiply; they cannot breed inside a chicken. The small wriggling worms in fresh dung are mostly free-living bacteria-feeders that do not attack roots.</li><li><b>Poultry litter is often used to suppress nematodes.</b> North Carolina trials: 4–6 tons of poultry litter per acre reduced root-knot nematodes and raised cotton yield.</li><li><b>Hot composting kills nematodes.</b> France's ANSES found compost and anaerobic digestion very effective in every condition tested; 50 °C for 30 minutes or 60 °C for 3 minutes killed root-knot and potato cyst nematodes. The Kompos book gives a far more cautious figure: 50 °C for 15 days for root-knot eggs and juveniles. Go by the longer one.</li></ul><p>The real risks come from <b>raw, uncomposted dung</b> (root burn, ammonia, flies) or manure mixed with infested soil from elsewhere. So this app by default <b>does not suggest chicken dung</b>; cattle manure, fresh grass or urea can lower C:N too. If you do use chicken dung, follow the conditions below.</p>`],
+ ['Does chicken dung bring nematodes?',`<p>Many growers avoid chicken dung for fear of nematodes. That caution is understandable, but most research points the other way:</p><ul><li><b>Chickens are not hosts of plant-parasitic nematodes.</b> Root-knot and similar nematodes need plant roots to multiply; they cannot breed inside a chicken. The small wriggling worms in fresh dung are mostly free-living bacteria-feeders that do not attack roots.</li><li><b>Poultry litter is often used to suppress nematodes.</b> North Carolina trials: 4–6 tons of poultry litter per acre reduced root-knot nematodes and raised cotton yield.</li><li><b>Hot composting kills nematodes.</b> France's ANSES found compost and anaerobic digestion very effective in every condition tested; 50 °C for 30 minutes or 60 °C for 3 minutes killed root-knot and potato cyst nematodes. In compost tests, 50 °C for 7 days destroyed every nematode studied (Noble et al. 2009). Go by the longer one.</li></ul><p>The real risks come from <b>raw, uncomposted dung</b> (root burn, ammonia, flies) or manure mixed with infested soil from elsewhere. So this app by default <b>does not suggest chicken dung</b>; cattle manure, fresh grass or urea can lower C:N too. If you do use chicken dung, follow the conditions below.</p>`],
 ['Conditions for using chicken dung safely',`${chickSVG()}<ol class="chk">
 <li><b>Hot-compost it, with a thermometer.</b> Start at C:N 25–40 and 50–60% moisture. Turned windrow: hold 55–77 °C in the core for 15 days and turn it at least 5 times. Closed or forced-air pile: 3 days (US organic standard §205.203). Push a long probe thermometer into the core; hand feel is not enough. This is far above what kills nematodes (50 °C for 30 minutes) and it also eliminates Salmonella.</li>
 <li><b>Use it only when cured.</b> No more heating after turning, earthy smell with no ammonia, C:N ≤20, and a seed test that sprouts normally (≥80%). Half-done compost burns roots.</li>
@@ -1676,7 +1635,7 @@ ms:[
 <p><b>Bukti durian:</b> ujian Monthong di Kemboja (Var et al. 2026), selepas kemarau 28 hari:</p>${droughtSVG()}<p>N daun turun, C/N daun naik, bunga hampir dua kali ganda dan hasil naik ~31% (58.5 → 76.4 kg sepokok). Ujian itu tidak mengukur karbohidrat dan hanya satu tapak, satu tahun; ia menunjukkan semuanya berlaku serentak, bukan membuktikan C/N menyebabkan pembungaan.</p>
 <p><b>Bukan keseluruhan cerita:</b> pada epal, aruhan bunga tidak berkait dengan imbangan karbon atau kanji pokok; isyarat hormon seperti giberelin lebih penting (Belhassine et al. 2019). Paklobutrazol berfungsi dengan menyekat giberelin. Kemarau teruk pula merosakkan bunga (Kozai et al. 2024).</p>
 <p><b>Lalai:</b> kawal C:N pokok dengan <b>masa pembajaan dan air</b>, bukan dengan sungkupan tinggi karbon atau kompos separuh masak. Beri N semasa pucuk baru untuk kanopi penuh (kilang karbohidrat untuk pembungaan seterusnya); hentikan N bila daun matang dan biarkan kemarau ringan; jangan tambah bahan kaya N segar dari berbunga hingga pembentukan buah; guna kompos hanya bila sudah matang (C:N ~10–20).</p>`],
- ['Adakah tahi ayam membawa nematod?',`<p>Ramai pekebun mengelak tahi ayam kerana takut nematod. Itu boleh difahami, tetapi kebanyakan kajian menunjukkan sebaliknya:</p><ul><li><b>Ayam bukan perumah nematod parasit tumbuhan.</b> Nematod puru akar dan seumpamanya perlukan akar pokok untuk membiak; ia tidak membiak dalam ayam. Cacing kecil yang menggeliat dalam tahi segar kebanyakannya nematod hidup bebas pemakan bakteria yang tidak menyerang akar.</li><li><b>Hampas reban ayam sering digunakan untuk menekan nematod.</b> Ujian North Carolina: 4–6 tan sekeker mengurangkan nematod puru akar dan menaikkan hasil kapas.</li><li><b>Kompos panas membunuh nematod.</b> ANSES Perancis: kompos dan pencernaan anaerobik sangat berkesan dalam semua keadaan diuji; 50 °C selama 30 minit atau 60 °C selama 3 minit membunuh nematod puru akar dan nematod sista kentang. Buku Kompos memberi angka yang jauh lebih berhati-hati: 50 °C selama 15 hari untuk telur dan juvana nematod puru akar. Ikut yang lebih lama.</li></ul><p>Risiko sebenar datang daripada <b>tahi mentah yang belum dikompos</b> (akar terbakar, ammonia, lalat) atau tahi bercampur tanah berpenyakit dari tempat lain. Jadi aplikasi ini secara lalai <b>tidak mencadangkan tahi ayam</b>; tahi lembu, rumput segar atau urea juga boleh menurunkan C:N. Jika mahu guna tahi ayam, ikut syarat di bawah.</p>`],
+ ['Adakah tahi ayam membawa nematod?',`<p>Ramai pekebun mengelak tahi ayam kerana takut nematod. Itu boleh difahami, tetapi kebanyakan kajian menunjukkan sebaliknya:</p><ul><li><b>Ayam bukan perumah nematod parasit tumbuhan.</b> Nematod puru akar dan seumpamanya perlukan akar pokok untuk membiak; ia tidak membiak dalam ayam. Cacing kecil yang menggeliat dalam tahi segar kebanyakannya nematod hidup bebas pemakan bakteria yang tidak menyerang akar.</li><li><b>Hampas reban ayam sering digunakan untuk menekan nematod.</b> Ujian North Carolina: 4–6 tan sekeker mengurangkan nematod puru akar dan menaikkan hasil kapas.</li><li><b>Kompos panas membunuh nematod.</b> ANSES Perancis: kompos dan pencernaan anaerobik sangat berkesan dalam semua keadaan diuji; 50 °C selama 30 minit atau 60 °C selama 3 minit membunuh nematod puru akar dan nematod sista kentang. Dalam ujian kompos, 50 °C selama 7 hari memusnahkan semua nematod yang dikaji (Noble et al. 2009). Ikut yang lebih lama.</li></ul><p>Risiko sebenar datang daripada <b>tahi mentah yang belum dikompos</b> (akar terbakar, ammonia, lalat) atau tahi bercampur tanah berpenyakit dari tempat lain. Jadi aplikasi ini secara lalai <b>tidak mencadangkan tahi ayam</b>; tahi lembu, rumput segar atau urea juga boleh menurunkan C:N. Jika mahu guna tahi ayam, ikut syarat di bawah.</p>`],
 ['Syarat menggunakan tahi ayam dengan selamat',`${chickSVG()}<ol class="chk">
 <li><b>Kompos panas, dengan termometer.</b> Mula pada C:N 25–40 dan lembapan 50–60%. Longgokan memanjang: kekalkan 55–77 °C di tengah selama 15 hari dan balikkan sekurang-kurangnya 5 kali. Longgokan tertutup atau beraliran udara: 3 hari (piawaian organik AS §205.203). Cucuk termometer prob panjang ke tengah; rasa tangan tidak cukup. Suhu ini jauh melebihi yang membunuh nematod (50 °C selama 30 minit) dan turut menghapuskan Salmonella.</li>
 <li><b>Guna hanya bila sudah matang.</b> Tidak panas lagi selepas dibalikkan, bau tanah tanpa bau ammonia, C:N ≤20, dan ujian biji bercambah normal (≥80%). Kompos separuh masak membakar akar.</li>
@@ -1693,15 +1652,22 @@ ms:[
  ['Nilai ialah purata',`<p>Nilai jadual ialah purata terbitan. Setiap kelompok tahi ayam atau EFB berbeza. Bila guna sumber baharu, uji di makmal sekali dan masukkan dengan Ubah nilai atau Bahan saya.</p>`]
 ]});
 const REFS=[
- ['Tosiah Sadi (2018, second printing 2024). Kompos. Institut Penyelidikan dan Kemajuan Pertanian Malaysia (MARDI), Serdang. ISBN 978-967-936-660-0. Tables 2.1, 4.1 and 6.1 are summarised in Learn.',''],
- ['Mohammad Hariz A.R. et al. (2013). Application of agro-waste composted data to predict composting efficiency. J. Trop. Agric. and Fd. Sc. 41(2):329–339 (source of the Kompos book\'s Table 4.1).',''],
+ ['Tosiah Sadi (2018, second printing 2024). Kompos. Institut Penyelidikan dan Kemajuan Pertanian Malaysia (MARDI), Serdang. ISBN 978-967-936-660-0.',''],
  ['Mansor A.M. et al. (2018). Ultimate and proximate analysis of Malaysia pineapple biomass from MD2 cultivar. Chem. Eng. Trans. 63:127–132.','https://www.aidic.it/cet/18/63/022.pdf'],
  ['Miito G. et al. (2021). Suitability of pineapple waste as feedstock for vermicomposting. Agric. Eng. Int.: CIGR Journal 23(4):148–159.','https://cigrjournal.org/index.php/Ejounral/article/download/6739/3745/35173'],
  ['Ahmad M.N. et al. (2011). Co-composting of oil palm frond with POME anaerobic sludge. BioResources 6(4):4762–4780.','https://bioresources.cnr.ncsu.edu/BioRes_06/BioRes_06_4_4762_Ahmad_MBHAARH_Phys_Microb_Cocompost_Palm_Sludge_1970.pdf'],
  ['Bhat S.A., Singh J., Vig A.P. (2015). Bagasse as feed material for Eisenia fetida and vermicompost. SpringerPlus 4:11.','https://pmc.ncbi.nlm.nih.gov/articles/PMC4302158/'],
  ['Feedipedia. Pineapple leaves (fresh: dry matter 20.6%).','https://www.feedipedia.org/node/675'],
  ['Feedipedia. Sugarcane bagasse (fresh: dry matter 46%).','https://www.feedipedia.org/node/559'],
- ['Wang K.H., McSorley R. (2008). Journal of Nematology 40(1) (root-knot nematode, as cited in the Kompos book).',''],
+ ['Noble R., Elphinstone J.G., Sansford C.E., Budge G.E., Henry C.M. (2009). Management of plant health risks associated with processing of plant-based wastes: a review. Bioresource Technology. doi:10.1016/j.biortech.2009.01.052 (author manuscript).','https://wrap.warwick.ac.uk/803/1/WRAP_Noble_0380313-050609-management_of_plant_health_risks_version_final.pdf'],
+ ['Sunar N.M. et al. (2009). The process and pathogen behaviour in composting: a review (Table 3.1 after Déportes et al. 1995, Sci. Total Environ. 172:197–222).','https://arxiv.org/pdf/1404.5210'],
+ ['US EPA. 40 CFR Part 503, Appendix B: processes to further reduce pathogens (composting time and temperature).','https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol32/xml/CFR-2023-title40-vol32-part503.xml'],
+ ['Canadian Council of Ministers of the Environment (2005). Guidelines for Compost Quality, PN 1340 (Table 1, Category A trace elements).','https://ccme.ca/en/res/compostgdlns_1340_e.pdf'],
+ ['Lim L.Y. et al. (2017). Feedstock amendment for the production of quality compost. Chem. Eng. Trans. 56 (Table 1 quotes MS 1517:2012).','https://www.aidic.it/cet/17/56/084.pdf'],
+ ['University of Maine Soil Testing Lab. Compost Report Interpretation Guide (soluble salts).','https://umaine.edu/soiltestinglab/wp-content/uploads/sites/227/2016/07/Compost-Report-Interpretation-Guide.pdf'],
+ ['US Composting Council (2008). Compost Use Guidelines: Planting Bed Establishment with Compost.','https://www.sandiego.gov/sites/default/files/legacy/environmental-services/pdf/miramar/CompostPlantingBed.pdf'],
+ ['US EPA. Compost Use on State Highway Applications: compost specification for soil incorporation (soluble salts).','https://archive.epa.gov/composting/web/pdf/highwy4.pdf'],
+ ['Sullivan D.M. et al. (2018). Interpreting compost analyses, EM 9217. Oregon State University Extension.','https://extension.oregonstate.edu/catalog/em-9217-interpreting-compost-analyses'],
  ['USDA NRCS (2011). Carbon to Nitrogen Ratios in Cropping Systems.','https://sarep.ucdavis.edu/sites/g/files/dgvnsk9171/files/media/documents/NRCS-C_N_ratios_cropping_systems.pdf'],
  ['Rynk R. et al. (1992). On-Farm Composting Handbook (NRAES-54), Appendix A, Table A.1.','https://www.aphis.usda.gov/sites/default/files/CharacteristicsofRawMaterial.pdf'],
  ['Cornell Waste Management Institute (1996). C/N ratio & moisture calculations.','https://www.css.cornell.edu/cwmi/compost/calc/cn_ratio.html'],
@@ -1781,7 +1747,7 @@ const REFS=[
 ];
 const APP_URL='https://stanleywoosweeleong.github.io/cnbalance/';
 const APP_VER='2026-11-28';
-const APP_BUILD='20261128150000'; // digits only; change it (and VERSION in sw.js) for every release so open apps show the update notice
+const APP_BUILD='20261128160000'; // digits only; change it (and VERSION in sw.js) for every release so open apps show the update notice
 const QR_SVG='<svg viewBox="0 0 37 37" width="200" height="200" role="img" aria-label="QR" shape-rendering="crispEdges" style="background:#fff;border-radius:8px"><rect width="37" height="37" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM30 21h1v1h-1zM34 21h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM2 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM29 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM34 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#000"/></svg>';
 function shareHTML(){const lbl={zh:['分享这个软件','用 WhatsApp 分享','让朋友扫这个二维码，或复制链接：','复制链接','已复制'],en:['Share this app','Share on WhatsApp','Let a friend scan this QR code, or copy the link:','Copy link','Copied'],ms:['Kongsi aplikasi ini','Kongsi di WhatsApp','Biar rakan imbas kod QR ini, atau salin pautan:','Salin pautan','Disalin']}[L()];
   const msg={zh:'碳氮配比：自己做堆肥的碳氮比、湿度计算和堆肥日志 ',en:'CN Balance: compost C:N, moisture and pile diary for farmers ',ms:'Imbangan C:N: kira C:N, lembapan dan diari longgokan kompos '}[L()]+APP_URL;
